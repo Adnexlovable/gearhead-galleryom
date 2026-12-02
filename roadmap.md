@@ -2,6 +2,8 @@
 
 ## Waiting on the owner
 
+- [ ] Connect Meta and show admin impressions/conversions — project owner needs Can use access to Adnan's Meta ads connection before linking and implementing reports.
+- [ ] Add Vercel shop connection settings and redeploy gearheadrc.store — Vercel authorization declined; live domain currently returns 404 DEPLOYMENT_NOT_FOUND, so products/categories/images cannot be verified.
 - [ ] Retail prices (OMR) for each product — shop shows "price on request" until confirmed
 - [ ] Opening hours — needed for the website, booking and launch roadmap
 - [ ] Admin account: owner signs up at /auth and confirms the email, then I switch on admin access (add, edit, delete products)

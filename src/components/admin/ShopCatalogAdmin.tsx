@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ExternalLink, ImagePlus, Plus, Save, Trash2 } fr
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
+import { assetUrl } from "@/lib/shop";
 
 type Product = Tables<"products">;
 type Category = Tables<"shop_categories">;
@@ -200,7 +201,7 @@ function CategoryRow({
     <div className={`${card} grid gap-4 md:grid-cols-[180px_1fr]`}>
       <div>
         <div className="aspect-[4/3] overflow-hidden rounded-lg border border-gold/20 bg-surface">
-          {draft.cover && <img src={draft.cover} alt="" className="h-full w-full object-contain" />}
+          {draft.cover && <img src={assetUrl(draft.cover)} alt="" className="h-full w-full object-contain" />}
         </div>
         <label className={`${chip} mt-2 inline-flex cursor-pointer items-center gap-1`}>
           <ImagePlus size={12} /> Change cover
@@ -394,7 +395,7 @@ function Products({
                   <div className="h-12 w-[72px] shrink-0 overflow-hidden rounded border border-gold/20 bg-surface">
                     {(strings(p.gallery)[0] || p.img) && (
                       <img
-                        src={strings(p.gallery)[0] || p.img}
+                        src={assetUrl(strings(p.gallery)[0] || p.img)}
                         alt=""
                         className="h-full w-full object-contain"
                       />
@@ -530,7 +531,7 @@ function ProductEditor({
         <div className="mt-2 flex flex-wrap gap-2">
           {d.gallery.map((g, i) => (
             <div key={g + i} className="w-32 overflow-hidden rounded-lg border border-gold/20">
-              <img src={g} alt="" className="aspect-[3/2] w-full object-contain" />
+              <img src={assetUrl(g)} alt="" className="aspect-[3/2] w-full object-contain" />
               <div className="flex justify-between bg-surface px-1 py-1">
                 <Button
                   aria-label="Move left"

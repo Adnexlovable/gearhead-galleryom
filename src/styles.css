@@ -5196,25 +5196,25 @@ html {
 .ghx-shop .ghx-section:nth-of-type(4n + 1) {
   --ghx-shop-photo: var(
     --ghx-bg1,
-    url("/__l5e/assets-v1/e8537d8d-05d6-493d-998d-d2b9082c1171/showroom-2.jpg")
+    url("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/e8537d8d-05d6-493d-998d-d2b9082c1171/showroom-2.jpg")
   );
 }
 .ghx-shop .ghx-section:nth-of-type(4n + 2) {
   --ghx-shop-photo: var(
     --ghx-bg2,
-    url("/__l5e/assets-v1/0dee0380-258a-4fcf-a0ad-d6ba154d5488/showroom-4.jpg")
+    url("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/0dee0380-258a-4fcf-a0ad-d6ba154d5488/showroom-4.jpg")
   );
 }
 .ghx-shop .ghx-section:nth-of-type(4n + 3) {
   --ghx-shop-photo: var(
     --ghx-bg3,
-    url("/__l5e/assets-v1/95d69199-e613-44a1-9865-4a9afa783051/showroom-3.jpg")
+    url("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/95d69199-e613-44a1-9865-4a9afa783051/showroom-3.jpg")
   );
 }
 .ghx-shop .ghx-section:nth-of-type(4n + 4) {
   --ghx-shop-photo: var(
     --ghx-bg4,
-    url("/__l5e/assets-v1/ab007a30-9ef8-4781-8d42-771bd39f51fd/showroom-1.jpg")
+    url("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/ab007a30-9ef8-4781-8d42-771bd39f51fd/showroom-1.jpg")
   );
 }
 .ghx-shop .ghx-page {
@@ -5229,7 +5229,7 @@ html {
   pointer-events: none;
   background:
     linear-gradient(180deg, rgba(27, 21, 18, 0.9), rgba(27, 21, 18, 0.86)),
-    url("/__l5e/assets-v1/e8537d8d-05d6-493d-998d-d2b9082c1171/showroom-2.jpg") center / cover
+    url("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/e8537d8d-05d6-493d-998d-d2b9082c1171/showroom-2.jpg") center / cover
       no-repeat;
 }
 @media (min-width: 1024px) {
@@ -5444,7 +5444,7 @@ html {
       rgba(27, 21, 18, 0.84) 40%,
       rgba(20, 14, 10, 0.93)
     ),
-    url("/__l5e/assets-v1/0dee0380-258a-4fcf-a0ad-d6ba154d5488/showroom-4.jpg") center / cover
+    url("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/0dee0380-258a-4fcf-a0ad-d6ba154d5488/showroom-4.jpg") center / cover
       no-repeat;
 }
 .gh-admin-shell .rounded-xl,
@@ -6371,7 +6371,7 @@ html {
       rgba(14, 9, 5, 0.7) 45%,
       rgba(12, 8, 5, 0.88) 100%
     ),
-    url("/__l5e/assets-v1/e2266917-8c41-453c-a855-2b979985d7d0/shop-floor-wide.jpg") center / cover
+    url("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/e2266917-8c41-453c-a855-2b979985d7d0/shop-floor-wide.jpg") center / cover
       no-repeat;
 }
 .ghs-inner {
@@ -6512,32 +6512,32 @@ html {
 .ghx-shop .ghx-section:nth-of-type(4n + 1) {
   --ghx-shop-photo: var(
     --ghx-bg1,
-    url("/__l5e/assets-v1/e2266917-8c41-453c-a855-2b979985d7d0/shop-floor-wide.jpg")
+    url("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/e2266917-8c41-453c-a855-2b979985d7d0/shop-floor-wide.jpg")
   );
 }
 .ghx-shop .ghx-section:nth-of-type(4n + 2) {
   --ghx-shop-photo: var(
     --ghx-bg2,
-    url("/__l5e/assets-v1/bde5ca85-8db4-46fd-9b1d-74f4533e2e6b/shop-counter.jpg")
+    url("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/bde5ca85-8db4-46fd-9b1d-74f4533e2e6b/shop-counter.jpg")
   );
 }
 .ghx-shop .ghx-section:nth-of-type(4n + 3) {
   --ghx-shop-photo: var(
     --ghx-bg3,
-    url("/__l5e/assets-v1/6fbcc918-b427-4625-8ee8-8f2bbd38c4c0/shop-service-room.jpg")
+    url("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/6fbcc918-b427-4625-8ee8-8f2bbd38c4c0/shop-service-room.jpg")
   );
 }
 .ghx-shop .ghx-section:nth-of-type(4n + 4) {
   --ghx-shop-photo: var(
     --ghx-bg4,
-    url("/__l5e/assets-v1/e5253946-90bd-4199-a520-84fada5ede81/shop-shelves.jpg")
+    url("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/e5253946-90bd-4199-a520-84fada5ede81/shop-shelves.jpg")
   );
 }
 .ghx-shop .ghx-page::before,
 .gh-admin-shell::before {
   background:
     linear-gradient(180deg, rgba(12, 8, 5, 0.78), rgba(16, 10, 6, 0.62) 50%, rgba(12, 8, 5, 0.8)),
-    var(--ghx-bg1, url("/__l5e/assets-v1/e2266917-8c41-453c-a855-2b979985d7d0/shop-floor-wide.jpg"))
+    var(--ghx-bg1, url("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/e2266917-8c41-453c-a855-2b979985d7d0/shop-floor-wide.jpg"))
       center / cover no-repeat !important;
 }
 
@@ -6740,7 +6740,7 @@ html {
   margin-top: -1px;
   background:
     linear-gradient(180deg, rgba(20, 10, 4, 0.35), rgba(20, 10, 4, 0.55)),
-    url("/__l5e/assets-v1/ccc97a20-b247-4797-af26-9f43ea2c54ff/shop-bridge-track.jpg") center /
+    url("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/ccc97a20-b247-4797-af26-9f43ea2c54ff/shop-bridge-track.jpg") center /
       cover no-repeat;
 }
 .ghh-showcase-below .ghs-showcase {
@@ -6753,7 +6753,7 @@ html {
 .ghx-shop .ghx-section:nth-of-type(4n + 1) {
   --ghx-shop-photo: var(
     --ghx-bg1,
-    url("/__l5e/assets-v1/ccc97a20-b247-4797-af26-9f43ea2c54ff/shop-bridge-track.jpg")
+    url("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/ccc97a20-b247-4797-af26-9f43ea2c54ff/shop-bridge-track.jpg")
   );
 }
 /* brighter, matching the cover's golden tone, no flat orange */

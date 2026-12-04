@@ -41,6 +41,10 @@ const strings = (value: unknown) =>
     ? value.filter((v): v is string => typeof v === "string" && v.length > 0)
     : [];
 
+// Lovable-hosted photo paths (/__l5e/...) only exist on the Lovable site; make them absolute so other hosts (Vercel) load them too.
+const ASSET_ORIGIN = "https://gearhead-galleryom.lovable.app";
+export const assetUrl = (u: string) => (u.startsWith("/__l5e/") ? ASSET_ORIGIN + u : u);
+
 export function toShopCategory(row: {
   slug: string;
   name: string;
@@ -54,7 +58,7 @@ export function toShopCategory(row: {
     name: row.name,
     tagline: row.tagline,
     description: row.description,
-    cover: row.cover,
+    cover: assetUrl(row.cover),
     comingSoon: row.coming_soon,
   };
 }
@@ -81,7 +85,7 @@ export function toShopProduct(row: {
         const v = c as Record<string, unknown>;
         if (typeof v.name !== "string" || typeof v.hex !== "string") return [];
         return [
-          { name: v.name, hex: v.hex, image: typeof v.image === "string" ? v.image : undefined },
+          { name: v.name, hex: v.hex, image: typeof v.image === "string" ? assetUrl(v.image) : undefined },
         ];
       })
     : [];
@@ -94,7 +98,7 @@ export function toShopProduct(row: {
     type: row.type,
     description: row.description,
     features: strings(row.features),
-    gallery: strings(row.gallery),
+    gallery: strings(row.gallery).map(assetUrl),
     colors,
     inStock: row.in_stock,
     priceBand: band,

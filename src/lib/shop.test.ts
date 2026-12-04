@@ -45,3 +45,11 @@ describe("shop rules", () => {
     expect(toShopProduct({ ...row, ask_price: false, selling_price: 120 }).price).toBe(120);
   });
 });
+
+import { assetUrl } from "./shop";
+describe("assetUrl", () => {
+  it("makes Lovable photo paths absolute for other hosts", () => {
+    expect(assetUrl("/__l5e/assets-v1/a/b.jpg")).toBe("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/a/b.jpg");
+    expect(assetUrl("https://x.co/y.jpg")).toBe("https://x.co/y.jpg");
+  });
+});

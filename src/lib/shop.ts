@@ -41,9 +41,8 @@ const strings = (value: unknown) =>
     ? value.filter((v): v is string => typeof v === "string" && v.length > 0)
     : [];
 
-// Lovable-hosted photo paths (/__l5e/...) only exist on the Lovable site; make them absolute so other hosts (Vercel) load them too.
-const ASSET_ORIGIN = "https://gearhead-galleryom.lovable.app";
-export const assetUrl = (u: string) => (u.startsWith("/__l5e/") ? ASSET_ORIGIN + u : u);
+// Photo paths stay same-origin (/__l5e/...); vercel.json proxies them on Vercel. Old absolute Lovable links are made relative.
+export const assetUrl = (u: string) => u.replace(/^https:\/\/[a-z0-9-]+\.lovable\.app(?=\/__l5e\/)/, "");
 
 export function toShopCategory(row: {
   slug: string;

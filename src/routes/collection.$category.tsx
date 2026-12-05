@@ -31,10 +31,10 @@ export const Route = createFileRoute("/collection/$category")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
-        { property: "og:url", content: `https://gearheadrc.store/collection/${params.category}` },
+        { property: "og:url", content: `https://www.gearheadrc.store/collection/${params.category}` },
         { name: "twitter:card", content: "summary_large_image" },
       ],
-      links: [{ rel: "canonical", href: `https://gearheadrc.store/collection/${params.category}` }],
+      links: [{ rel: "canonical", href: `https://www.gearheadrc.store/collection/${params.category}` }],
     };
   },
   notFoundComponent: () => (

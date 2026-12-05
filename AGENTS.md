@@ -25,3 +25,4 @@
 - Account password maintenance runs only through an authenticated server function that checks the database admin role, so no public account-setup endpoint or password is shipped.
 - Keep viewport-fitting poster overrides inside the min-width: 1024px media query; desktop fixes must not alter the established phone/tablet cover.
 - Home sharing images use a static landscape composition of the original artwork, tagged only in the homepage leaf heads so other pages retain their own previews.
+- Canonical/og URLs use https://www.gearheadrc.store; Lovable photo paths stay relative (/__l5e/...) and vercel.json proxies them on Vercel, so pages never hard-code a lovable.app host. No catch-all index.html rewrite: the app is server-rendered and has no index.html.

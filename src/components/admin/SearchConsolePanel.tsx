@@ -9,12 +9,12 @@ type Settings = Tables<"search_console_settings">;
 const EMPTY: Settings = {
   id: "primary",
   google_verification: "",
-  property_url: "https://gearheadrc.store/",
+  property_url: "https://www.gearheadrc.store/",
   property_type: "url_prefix",
   verification_method: "meta_tag",
   verified: false,
   verified_on: null,
-  sitemap_url: "https://gearheadrc.store/sitemap.xml",
+  sitemap_url: "https://www.gearheadrc.store/sitemap.xml",
   google_account: "",
   notes: "",
   updated_at: new Date().toISOString(),
@@ -27,7 +27,7 @@ const STEPS = [
   },
   {
     title: "Add your website",
-    body: "Choose “URL prefix” and enter https://gearheadrc.store/ exactly as shown below.",
+    body: "Choose “URL prefix” and enter https://www.gearheadrc.store/ exactly as shown below.",
   },
   {
     title: "Pick “HTML tag”",

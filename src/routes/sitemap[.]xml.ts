@@ -36,7 +36,7 @@ async function shopPaths() {
 }
 
 // TODO: If empty, configure the public site origin before publishing.
-const BASE_URL = "https://gearheadrc.store";
+const BASE_URL = "https://www.gearheadrc.store";
 
 export const Route = createFileRoute("/sitemap.xml")({
   staticData: { sitemap: false },

@@ -9,26 +9,26 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "GearHead RC Hub — A New RC Experience for Oman" },
+      { title: "GearHead RC Hub | Oman's Premier RC Store & Crawler Track" },
       {
         name: "description",
         content:
           "Explore Performance RC Cars, Scale Crawlers, Drift & Micro RC, Spare Parts, Tuning & Repairs, and Oman's Premier Indoor RC Track in Bousher, Muscat.",
       },
-      { property: "og:title", content: "GearHead RC Hub — A New RC Experience for Oman" },
+      { property: "og:title", content: "GearHead RC Hub | Oman's Premier RC Store & Crawler Track" },
       {
         property: "og:description",
         content:
           "Explore Performance RC Cars, Scale Crawlers, Drift & Micro RC, Spare Parts, Tuning & Repairs, and Oman's Premier Indoor RC Track in Bousher, Muscat.",
       },
-      { name: "twitter:title", content: "GearHead RC Hub — A New RC Experience for Oman" },
+      { name: "twitter:title", content: "GearHead RC Hub | Oman's Premier RC Store & Crawler Track" },
       {
         name: "twitter:description",
         content:
           "Explore Performance RC Cars, Scale Crawlers, Drift & Micro RC, Spare Parts, Tuning & Repairs, and Oman's Premier Indoor RC Track in Bousher, Muscat.",
       },
-      { property: "og:url", content: "https://gearheadrc.store/" },
-      { property: "og:image", content: "https://gearheadrc.store/og-image.jpg" },
+      { property: "og:url", content: "https://www.gearheadrc.store/" },
+      { property: "og:image", content: "https://www.gearheadrc.store/og-image.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:type", content: "image/jpeg" },
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/")({
         property: "og:image:alt",
         content: "GearHead RC Hub — A World of RC Excitement — A New RC Experience for Oman",
       },
-      { name: "twitter:image", content: "https://gearheadrc.store/og-image.jpg" },
+      { name: "twitter:image", content: "https://www.gearheadrc.store/og-image.jpg" },
       {
         name: "twitter:image:alt",
         content: "GearHead RC Hub — A World of RC Excitement — A New RC Experience for Oman",
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://gearheadrc.store/" }],
+    links: [{ rel: "canonical", href: "https://www.gearheadrc.store/" }],
   }),
   component: Index,
 });

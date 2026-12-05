@@ -79,7 +79,7 @@ export const Route = createFileRoute("/app")({
         content:
           "Explore Performance RC, Realistic RC, Scale Crawlers, Drift & Micro RC, Spare Parts, and our Indoor Track in Bousher, Muscat.",
       },
-      { property: "og:image", content: "https://gearheadrc.store/og-image.jpg" },
+      { property: "og:image", content: "https://www.gearheadrc.store/og-image.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:type", content: "image/jpeg" },
@@ -87,16 +87,16 @@ export const Route = createFileRoute("/app")({
         property: "og:image:alt",
         content: "GearHead RC Hub — A World of RC Excitement — A New RC Experience for Oman",
       },
-      { name: "twitter:image", content: "https://gearheadrc.store/og-image.jpg" },
+      { name: "twitter:image", content: "https://www.gearheadrc.store/og-image.jpg" },
       {
         name: "twitter:image:alt",
         content: "GearHead RC Hub — A World of RC Excitement — A New RC Experience for Oman",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gearheadrc.store/app" },
+      { property: "og:url", content: "https://www.gearheadrc.store/app" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://gearheadrc.store/app" }],
+    links: [{ rel: "canonical", href: "https://www.gearheadrc.store/app" }],
   }),
   component: ShopHome,
 });

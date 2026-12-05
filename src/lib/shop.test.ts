@@ -48,8 +48,9 @@ describe("shop rules", () => {
 
 import { assetUrl } from "./shop";
 describe("assetUrl", () => {
-  it("makes Lovable photo paths absolute for other hosts", () => {
-    expect(assetUrl("/__l5e/assets-v1/a/b.jpg")).toBe("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/a/b.jpg");
+  it("keeps photo paths on the shop's own domain", () => {
+    expect(assetUrl("/__l5e/assets-v1/a/b.jpg")).toBe("/__l5e/assets-v1/a/b.jpg");
+    expect(assetUrl("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/a/b.jpg")).toBe("/__l5e/assets-v1/a/b.jpg");
     expect(assetUrl("https://x.co/y.jpg")).toBe("https://x.co/y.jpg");
   });
 });

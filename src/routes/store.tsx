@@ -27,10 +27,10 @@ export const Route = createFileRoute("/store")({
         content: "Every GearHead category in one place. Order on WhatsApp.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gearheadrc.store/store" },
+      { property: "og:url", content: "https://www.gearheadrc.store/store" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://gearheadrc.store/store" }],
+    links: [{ rel: "canonical", href: "https://www.gearheadrc.store/store" }],
   }),
   component: StorePage,
 });

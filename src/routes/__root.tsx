@@ -145,6 +145,17 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   useEffect(() => {
+    // Any photo that fails to load shows a neutral GearHead placeholder instead of a broken icon.
+    const onImgError = (e: Event) => {
+      const img = e.target;
+      if (img instanceof HTMLImageElement && !img.src.endsWith("/image-fallback.svg")) {
+        img.src = "/image-fallback.svg";
+      }
+    };
+    document.addEventListener("error", onImgError, true);
+    return () => document.removeEventListener("error", onImgError, true);
+  }, []);
+  useEffect(() => {
     setupErrorMonitoring();
     const channel = supabase.channel(`shop-live-${Math.random().toString(36).slice(2)}`);
     for (const table of ["products", "shop_categories", "site_media", "site_sections"]) {

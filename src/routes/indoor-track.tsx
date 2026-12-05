@@ -19,7 +19,7 @@ export const Route = createFileRoute("/indoor-track")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://gearheadrc.store/indoor-track" }],
+    links: [{ rel: "canonical", href: "https://www.gearheadrc.store/indoor-track" }],
   }),
   component: () => (
     <InfoPage

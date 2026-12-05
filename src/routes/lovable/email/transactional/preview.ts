@@ -1,5 +1,5 @@
 import * as React from "react";
-import { render } from "@react-email/render";
+import { renderEmailHtml } from "@/lib/email-templates/render-email";
 import { createFileRoute } from "@tanstack/react-router";
 import { TEMPLATES } from "@/lib/email-templates/registry";
 
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/lovable/email/transactional/preview")({
           }
 
           try {
-            const html = await render(React.createElement(entry.component, entry.previewData));
+            const html = renderEmailHtml(React.createElement(entry.component, entry.previewData));
             const resolvedSubject =
               typeof entry.subject === "function"
                 ? entry.subject(entry.previewData)

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { render } from "@react-email/render";
+import { htmlToPlainText, renderEmailHtml } from "./render-email";
 import { EmailAPIError, sendLovableEmail } from "@lovable.dev/email-js";
 import { TEMPLATES } from "./registry";
 
@@ -57,8 +57,8 @@ export async function sendTemplateEmail(
 
   const templateData = options.templateData ?? {};
   const element = React.createElement(template.component, templateData);
-  const html = await render(element);
-  const text = await render(element, { plainText: true });
+  const html = renderEmailHtml(element);
+  const text = htmlToPlainText(html);
   const subject =
     typeof template.subject === "function" ? template.subject(templateData) : template.subject;
 

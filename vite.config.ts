@@ -49,11 +49,14 @@ export default defineConfig({
   vite: {
     resolve: {
       alias: {
-        // Pin email rendering to the hoisted entities v4.5.0 copy (v7 breaks SSR).
-        "entities/lib/decode.js": path.resolve(root, "node_modules/entities/lib/decode.js"),
-        "entities/lib/encode.js": path.resolve(root, "node_modules/entities/lib/encode.js"),
-        entities: path.resolve(root, "node_modules/entities"),
+        // Keep htmlparser2/entities out of the Nitro bundle (see the shim for details).
+        "@react-email/render": path.resolve(
+          root,
+          "src/lib/email-templates/react-email-render-shim.ts",
+        ),
       },
     },
+    // Dev SSR otherwise externalizes this package, so Node loads it directly and skips the alias above.
+    ssr: { noExternal: ["@react-email/components"] },
   },
 });

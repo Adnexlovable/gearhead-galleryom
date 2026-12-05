@@ -19,6 +19,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ServiceRouteImport } from './routes/service'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StoreRouteImport } from './routes/store'
+import { Route as Char91__l5eChar93SplatRouteImport } from './routes/[__l5e].$'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as CollectionCategoryRouteImport } from './routes/collection.$category'
 import { Route as ProductProductIdRouteImport } from './routes/product.$productId'
@@ -75,6 +76,11 @@ const StoreRoute = StoreRouteImport.update({
   path: '/store',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char91__l5eChar93SplatRoute = Char91__l5eChar93SplatRouteImport.update({
+  id: '/__l5e/$',
+  path: '/__l5e/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -117,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/service': typeof ServiceRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/store': typeof StoreRoute
+  '/__l5e/$': typeof Char91__l5eChar93SplatRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/collection/$category': typeof CollectionCategoryRoute
   '/product/$productId': typeof ProductProductIdRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/service': typeof ServiceRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/store': typeof StoreRoute
+  '/__l5e/$': typeof Char91__l5eChar93SplatRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/collection/$category': typeof CollectionCategoryRoute
   '/product/$productId': typeof ProductProductIdRoute
@@ -153,6 +161,7 @@ export interface FileRoutesById {
   '/service': typeof ServiceRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/store': typeof StoreRoute
+  '/__l5e/$': typeof Char91__l5eChar93SplatRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/collection/$category': typeof CollectionCategoryRoute
   '/product/$productId': typeof ProductProductIdRoute
@@ -172,6 +181,7 @@ export interface FileRouteTypes {
     | '/service'
     | '/sitemap.xml'
     | '/store'
+    | '/__l5e/$'
     | '/admin'
     | '/collection/$category'
     | '/product/$productId'
@@ -189,6 +199,7 @@ export interface FileRouteTypes {
     | '/service'
     | '/sitemap.xml'
     | '/store'
+    | '/__l5e/$'
     | '/admin'
     | '/collection/$category'
     | '/product/$productId'
@@ -207,6 +218,7 @@ export interface FileRouteTypes {
     | '/service'
     | '/sitemap.xml'
     | '/store'
+    | '/__l5e/$'
     | '/_authenticated/admin'
     | '/collection/$category'
     | '/product/$productId'
@@ -226,6 +238,7 @@ export interface RootRouteChildren {
   ServiceRoute: typeof ServiceRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoreRoute: typeof StoreRoute
+  Char91__l5eChar93SplatRoute: typeof Char91__l5eChar93SplatRoute
   CollectionCategoryRoute: typeof CollectionCategoryRoute
   ProductProductIdRoute: typeof ProductProductIdRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
@@ -305,6 +318,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/__l5e/$': {
+      id: '/__l5e/$'
+      path: '/__l5e/$'
+      fullPath: '/__l5e/$'
+      preLoaderRoute: typeof Char91__l5eChar93SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
@@ -372,6 +392,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServiceRoute: ServiceRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoreRoute: StoreRoute,
+  Char91__l5eChar93SplatRoute: Char91__l5eChar93SplatRoute,
   CollectionCategoryRoute: CollectionCategoryRoute,
   ProductProductIdRoute: ProductProductIdRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,

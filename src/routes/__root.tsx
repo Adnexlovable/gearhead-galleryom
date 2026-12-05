@@ -98,9 +98,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "RC vehicles, parts, service and an indoor track planned near Bousher Sand Dunes in Muscat.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.gearheadrc.store" },
+      { property: "og:site_name", content: "GearHead RC" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "canonical", href: "https://www.gearheadrc.store" },
       {
         rel: "icon",
         type: "image/png",

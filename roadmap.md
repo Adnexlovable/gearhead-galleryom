@@ -15,6 +15,7 @@
 
 ## To do
 
+- [ ] Add homepage social sharing photo gallery and connect saved selection to both homepage previews.
 - [x] Desktop-only cover fit and blended sides; mobile screenshots verified identical at 390×844
 - [x] Landscape 1200×630 social preview and both homepage sharing tags; reaches live site on next publish
 - [ ] Verify the owner's requested password and direct admin sign-in

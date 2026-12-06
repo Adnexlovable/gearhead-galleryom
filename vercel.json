@@ -1,5 +1,1 @@
-{
-  "rewrites": [
-    { "source": "/__l5e/:path*", "destination": "https://gearhead-galleryom.lovable.app/__l5e/:path*" }
-  ]
-}
+{}

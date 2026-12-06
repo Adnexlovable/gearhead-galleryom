@@ -49,8 +49,11 @@ describe("shop rules", () => {
 import { assetUrl } from "./shop";
 describe("assetUrl", () => {
   it("keeps photo paths on the shop's own domain", () => {
-    expect(assetUrl("/__l5e/assets-v1/a/b.jpg")).toBe("/__l5e/assets-v1/a/b.jpg");
-    expect(assetUrl("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/a/b.jpg")).toBe("/__l5e/assets-v1/a/b.jpg");
+    expect(assetUrl("/__l5e/assets-v1/a/b.jpg")).toBe("/images/b.jpg");
+    expect(assetUrl("https://gearhead-galleryom.lovable.app/__l5e/assets-v1/a/b.jpg")).toBe("/images/b.jpg");
+    expect(assetUrl("https://x.supabase.co/storage/v1/object/public/b/c.jpg")).toBe(
+      "https://x.supabase.co/storage/v1/object/public/b/c.jpg",
+    );
     expect(assetUrl("https://x.co/y.jpg")).toBe("https://x.co/y.jpg");
   });
 });

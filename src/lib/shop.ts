@@ -41,8 +41,9 @@ const strings = (value: unknown) =>
     ? value.filter((v): v is string => typeof v === "string" && v.length > 0)
     : [];
 
-// Photo paths stay same-origin (/__l5e/...); vercel.json proxies them on Vercel. Old absolute Lovable links are made relative.
-export const assetUrl = (u: string) => u.replace(/^https:\/\/[a-z0-9-]+\.lovable\.app(?=\/__l5e\/)/, "");
+// Database rows still hold legacy Lovable paths (/__l5e/assets-v1/<id>/<file>); those photos now ship in public/images/.
+export const assetUrl = (u: string) =>
+  u.replace(/^(?:https:\/\/[a-z0-9-]+\.lovable\.app)?\/__l5e\/assets-v1\/[A-Za-z0-9-]+\//, "/images/");
 
 export function toShopCategory(row: {
   slug: string;

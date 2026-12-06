@@ -6,13 +6,17 @@ import { Button } from "@/components/ui/button";
 import mobileDefault from "@/assets/home-hero-916-v2.jpg";
 import desktopDefault from "@/assets/home-hero-169-flag.jpg";
 import { SITE_MEDIA_SLOTS, siteMediaQueryKey, useSiteMedia } from "@/lib/site-media";
+import { HomeShareGallery } from "./HomeShareGallery";
+import {
+  HOME_SHARE_DEFAULT_TITLE,
+  HOME_SHARE_DEFAULT_DESCRIPTION,
+  homeShareImage,
+} from "@/lib/home-sharing";
 
 const DEFAULT_MOBILE = mobileDefault;
 const DEFAULT_DESKTOP = desktopDefault;
-const DEFAULT_OG = "/og-image.jpg";
-const DEFAULT_TITLE = "GearHead RC Hub — A New RC Experience for Oman";
-const DEFAULT_DESCRIPTION =
-  "Explore Performance RC Cars, Scale Crawlers, Drift & Micro RC, Spare Parts, Tuning & Repairs, and Oman's Premier Indoor RC Track in Bousher, Muscat.";
+const DEFAULT_TITLE = HOME_SHARE_DEFAULT_TITLE;
+const DEFAULT_DESCRIPTION = HOME_SHARE_DEFAULT_DESCRIPTION;
 
 function imageDuration(file: File) {
   return new Promise<number>((resolve, reject) => {
@@ -49,8 +53,8 @@ export function ShopPhotosAdmin() {
       .from("site_media")
       .upsert({ slot, url: value, updated_at: new Date().toISOString() });
     if (error) return toast.error("Could not save: " + error.message);
-    toast.success("Saved and published");
-    refresh();
+    toast.success("Saved");
+    await Promise.all([refresh(), qc.invalidateQueries({ queryKey: ["home-sharing"] })]);
   }
 
   async function upload(slot: string, file: File) {
@@ -95,11 +99,14 @@ export function ShopPhotosAdmin() {
 
   async function reset(slot: string) {
     setBusy(slot);
-    const { error } = await supabase.from("site_media").delete().eq("slot", slot);
+    const { error } = await supabase
+      .from("site_media")
+      .delete()
+      .in("slot", slot === "og_image" ? ["og_image", "og_image_source"] : [slot]);
     setBusy(null);
     if (error) return toast.error("Could not remove: " + error.message);
     toast.success("Using the built-in media again");
-    refresh();
+    await Promise.all([refresh(), qc.invalidateQueries({ queryKey: ["home-sharing"] })]);
   }
 
   const uploadInput = (slot: string, label: string, accept: string, disabled = false) => (
@@ -231,18 +238,16 @@ export function ShopPhotosAdmin() {
         </section>
         <section className="rounded-2xl border border-border p-4 sm:col-span-2">
           <h3 className="mb-1 text-sm font-bold">Social & Search Sharing Preview</h3>
-          <p className="mb-3 text-xs text-muted-foreground">
-            Open Graph image · 1200 × 630 (16:9 preview)
-          </p>
+          <p className="mb-3 text-xs text-muted-foreground">Homepage sharing image · 1200 × 630</p>
           <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(220px,.8fr)]">
             <div
               className="overflow-hidden rounded-xl border border-border bg-muted"
               style={{ aspectRatio: "1200 / 630" }}
             >
               <img
-                src={media.og_image || DEFAULT_OG}
+                src={homeShareImage(media)}
                 alt="Social share preview"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
             </div>
             <div className="flex flex-col gap-3">
@@ -266,7 +271,6 @@ export function ShopPhotosAdmin() {
                   maxLength={300}
                 />
               </label>
-              {uploadInput("og_image", "Upload / Change OG Image", "image/*")}
               {media.og_image && (
                 <Button
                   size="sm"
@@ -279,6 +283,7 @@ export function ShopPhotosAdmin() {
               )}
             </div>
           </div>
+          <HomeShareGallery media={media} />
         </section>
       </div>
       <div>

@@ -1,11 +1,62 @@
-export const HOME_SHARE_DEFAULT_IMAGE = "https://www.gearheadrc.store/og-image.jpg";
+export const HOME_SHARE_DEFAULT_IMAGE = "https://www.gearheadrc.store/shop-social-preview.jpg";
+export const HOME_SHARE_DEFAULT_TITLE = "GearHead RC Hub | Oman's Premier RC Store & Crawler Track";
+export const HOME_SHARE_DEFAULT_DESCRIPTION =
+  "Explore Performance RC Cars, Scale Crawlers, Drift & Micro RC, Spare Parts, Tuning & Repairs, and Oman's Premier Indoor RC Track in Bousher, Muscat.";
+
+export function shopSharePhotos(media: Record<string, string>) {
+  const originals = [
+    { id: "shop-track", label: "Crawler bridge track", url: "/images/shop-bridge-track.jpg" },
+    { id: "shop-counter", label: "Shop counter", url: "/images/shop-counter.jpg" },
+    { id: "shop-service", label: "Service room", url: "/images/shop-service-room.jpg" },
+    { id: "shop-shelves", label: "Display shelves", url: "/images/shop-shelves.jpg" },
+    { id: "shop-floor", label: "Shop floor", url: "/images/shop-floor-wide.jpg" },
+  ];
+  const saved = Object.entries(media)
+    .filter(
+      ([slot, url]) =>
+        Boolean(url) && (/^bg[1-4]$/.test(slot) || slot.startsWith("gallery_photo_")),
+    )
+    .map(([id, url]) => ({
+      id,
+      url,
+      label: id.startsWith("bg") ? `Saved background ${id.slice(2)}` : "Uploaded shop photo",
+    }));
+  return [...originals, ...saved];
+}
+
+export function homeShareHead(media: Record<string, string>, path: "/" | "/app") {
+  const title = media["og_title"]?.trim() || HOME_SHARE_DEFAULT_TITLE;
+  const description = media["og_description"]?.trim() || HOME_SHARE_DEFAULT_DESCRIPTION;
+  const image = homeShareImage(media);
+  const url = `https://www.gearheadrc.store${path}`;
+  return {
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: url },
+      { property: "og:image", content: image },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "GearHead RC Hub shop photo" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: image },
+      { name: "twitter:image:alt", content: "GearHead RC Hub shop photo" },
+    ],
+    links: [{ rel: "canonical", href: url }],
+  };
+}
 
 export function homeShareImage(media: Record<string, string>) {
-  const value = media['og_image'];
+  const value = media["og_image"];
   if (!value) return HOME_SHARE_DEFAULT_IMAGE;
   try {
-    const url = new URL(value, 'https://www.gearheadrc.store');
-    return url.protocol === 'https:' ? url.href : HOME_SHARE_DEFAULT_IMAGE;
+    const url = new URL(value, "https://www.gearheadrc.store");
+    return url.protocol === "https:" ? url.href : HOME_SHARE_DEFAULT_IMAGE;
   } catch {
     return HOME_SHARE_DEFAULT_IMAGE;
   }
@@ -15,19 +66,23 @@ export function homeShareImage(media: Record<string, string>) {
 export async function prepareSharePhoto(source: Blob): Promise<File> {
   const bitmap = await createImageBitmap(source);
   try {
-    const canvas = document.createElement('canvas');
+    const canvas = document.createElement("canvas");
     canvas.width = 1200;
     canvas.height = 630;
-    const context = canvas.getContext('2d');
-    if (!context) throw new Error('Photo preparation is unavailable.');
+    const context = canvas.getContext("2d", { alpha: false });
+    if (!context) throw new Error("Photo preparation is unavailable.");
     const scale = Math.min(1200 / bitmap.width, 630 / bitmap.height);
     const width = bitmap.width * scale;
     const height = bitmap.height * scale;
     context.drawImage(bitmap, (1200 - width) / 2, (630 - height) / 2, width, height);
     const blob = await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob((result) => result ? resolve(result) : reject(new Error('Could not prepare photo.')), 'image/png');
+      canvas.toBlob(
+        (result) => (result ? resolve(result) : reject(new Error("Could not prepare photo."))),
+        "image/jpeg",
+        0.88,
+      );
     });
-    return new File([blob], 'home-social-preview.png', { type: 'image/png' });
+    return new File([blob], "home-social-preview.jpg", { type: "image/jpeg" });
   } finally {
     bitmap.close();
   }

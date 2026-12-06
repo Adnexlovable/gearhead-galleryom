@@ -21,6 +21,8 @@ import { WHATSAPP_NUMBER } from "@/lib/shop";
 import { DEFAULT_SHOP_DETAILS } from "@/lib/shop-details";
 import { VisionHero } from "@/components/site/VisionHero";
 import { FALLBACK_CATALOG } from "@/lib/shop-fallback";
+import { homeSharingQuery } from "@/lib/home-sharing-query";
+import { homeShareHead } from "@/lib/home-sharing";
 
 const art = {
   showroom:
@@ -59,45 +61,15 @@ const milestones = [
 export const Route = createFileRoute("/app")({
   staticData: { sitemap: true },
   loader: async ({ context }) => {
-    try {
-      return await context.queryClient.ensureQueryData(shopCatalogQuery);
-    } catch {
-      return FALLBACK_CATALOG;
-    }
+    const [catalog, sharing] = await Promise.all([
+      context.queryClient.ensureQueryData(shopCatalogQuery).catch(() => FALLBACK_CATALOG),
+      context.queryClient.fetchQuery(homeSharingQuery),
+    ]);
+    return { catalog, sharing };
   },
-  head: () => ({
-    meta: [
-      { title: "GearHead RC Hub — RC Cars, Crawlers, Diecast & Parts Shop in Muscat" },
-      {
-        name: "description",
-        content:
-          "Shop GearHead RC Hub in Bausher, Muscat: performance RC, scale crawlers, drift & micro RC, diecast models, construction RC, batteries and spare parts. Order on WhatsApp.",
-      },
-      { property: "og:title", content: "GearHead RC Hub — A New RC Experience for Oman" },
-      {
-        property: "og:description",
-        content:
-          "Explore Performance RC, Realistic RC, Scale Crawlers, Drift & Micro RC, Spare Parts, and our Indoor Track in Bousher, Muscat.",
-      },
-      { property: "og:image", content: "https://www.gearheadrc.store/og-image.jpg" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:type", content: "image/jpeg" },
-      {
-        property: "og:image:alt",
-        content: "GearHead RC Hub — A World of RC Excitement — A New RC Experience for Oman",
-      },
-      { name: "twitter:image", content: "https://www.gearheadrc.store/og-image.jpg" },
-      {
-        name: "twitter:image:alt",
-        content: "GearHead RC Hub — A World of RC Excitement — A New RC Experience for Oman",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.gearheadrc.store/app" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://www.gearheadrc.store/app" }],
-  }),
+  head: ({ loaderData }) => homeShareHead(loaderData?.sharing ?? {}, "/app"),
+  errorComponent: () => <div role="alert">The shop could not load. Please try again.</div>,
+  notFoundComponent: () => <div>Shop page not found.</div>,
   component: ShopHome,
 });
 

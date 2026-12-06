@@ -165,10 +165,15 @@ function RootComponent() {
       channel.on("postgres_changes", { event: "*", schema: "public", table }, () => {
         void queryClient.invalidateQueries({
           predicate: (q) =>
-            ["shop-catalog", "shop-product", "site-media", "site-sections"].includes(
-              String(q.queryKey[0]),
-            ),
+            [
+              "shop-catalog",
+              "shop-product",
+              "site-media",
+              "site-sections",
+              "home-sharing",
+            ].includes(String(q.queryKey[0])),
         });
+        if (table === "site_media") void router.invalidate();
       });
     }
     channel.subscribe();

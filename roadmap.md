@@ -2,7 +2,7 @@
 
 ## Waiting on the owner
 
-- [ ] Update homepage social/search information — awaiting exact title, description or image.
+- [x] Update homepage social/search information — official ADNEX title, description and banner saved.
 - [ ] Prepare the first campaign — reuse WhatsApp, dune fans, English/Arabic choices; settle budget, then research/creative approval before creation or spending.
 - [ ] Connect Meta and show admin impressions/conversions — project owner needs Can use access to Adnan's Meta ads connection before linking and implementing reports.
 - [ ] Add Vercel shop connection settings and redeploy gearheadrc.store — Vercel authorization declined; live domain currently returns 404 DEPLOYMENT_NOT_FOUND, so products/categories/images cannot be verified.
@@ -15,6 +15,7 @@
 
 ## To do
 
+- [x] Configure official ADNEX-branded WhatsApp/social preview, entity JSON-LD, footer links, and verify robots/sitemap.
 - [x] Finish admin shop-photo sharing gallery, save prepared selections, and verify both homepage social previews.
 - [x] Desktop-only cover fit and blended sides; mobile screenshots verified identical at 390×844
 - [x] Landscape 1200×630 social preview and both homepage sharing tags; reaches live site on next publish

@@ -12,7 +12,7 @@ import {
 async function shopPaths() {
   const url = process.env["SUPABASE_URL"];
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-  if (!url || !key) return { categories: [] as string[], products: [] as string[] };
+  if (!url || !key) throw new Error("Sitemap catalogue connection is not configured");
   const db = createClient<Database>(url, key, {
     auth: { persistSession: false, autoRefreshToken: false, storage: undefined },
     global: {
@@ -25,13 +25,26 @@ async function shopPaths() {
       },
     },
   });
-  const [c, p] = await Promise.all([
-    db.from("shop_categories").select("slug").eq("visible", true),
-    db.from("products").select("slug").eq("visible", true).not("slug", "is", null),
-  ]);
+  async function slugs(table: "shop_categories" | "products") {
+    const found: string[] = [];
+    const size = 500;
+    for (let offset = 0; ; offset += size) {
+      const { data, error } = await db
+        .from(table)
+        .select("slug")
+        .eq("visible", true)
+        .not("slug", "is", null)
+        .order("slug")
+        .range(offset, offset + size - 1);
+      if (error) throw new Error("Sitemap catalogue could not be loaded");
+      for (const row of data ?? []) if (row.slug) found.push(row.slug);
+      if ((data?.length ?? 0) < size) return found;
+    }
+  }
+  const [categories, products] = await Promise.all([slugs("shop_categories"), slugs("products")]);
   return {
-    categories: (c.data ?? []).map((r) => r.slug),
-    products: (p.data ?? []).flatMap((r) => (r.slug ? [r.slug] : [])),
+    categories,
+    products,
   };
 }
 
@@ -52,7 +65,15 @@ export const Route = createFileRoute("/sitemap.xml")({
         const router = await getRouterInstance();
         const entries: SitemapEntry[] = sitemapStaticPaths(router).map((path) => ({ path }));
         // Shop category and product pages from the live catalogue.
-        const shop = await shopPaths();
+        let shop: Awaited<ReturnType<typeof shopPaths>>;
+        try {
+          shop = await shopPaths();
+        } catch {
+          return new Response("Sitemap catalogue temporarily unavailable", {
+            status: 503,
+            headers: { "Cache-Control": "no-store" },
+          });
+        }
         for (const category of shop.categories) {
           const path = sitemapPathForLocation(
             router,

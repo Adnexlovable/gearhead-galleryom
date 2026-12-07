@@ -17,6 +17,7 @@ import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import { shopEntity } from "@/lib/brand";
 
 function NotFoundComponent() {
   return (
@@ -84,26 +85,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { name: "apple-mobile-web-app-title", content: "GearHead RC" },
       { name: "google-site-verification", content: "onFo_S52MbEFzFkgQlc8PnpmvUOoF5wf1jgZgGtFqOs" },
-      { title: "GearHead RC Hub — A New RC Experience for Oman" },
-      {
-        name: "description",
-        content:
-          "GearHead RC Hub — performance RC cars, scale crawlers, parts and an indoor track experience planned for Bousher, Muscat, Oman.",
-      },
       { name: "author", content: "GearHead RC" },
-      { property: "og:title", content: "GearHead RC Hub — RC Cars & Track, Muscat" },
-      {
-        property: "og:description",
-        content:
-          "RC vehicles, parts, service and an indoor track planned near Bousher Sand Dunes in Muscat.",
-      },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.gearheadrc.store" },
       { property: "og:site_name", content: "GearHead RC" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "canonical", href: "https://www.gearheadrc.store" },
       {
         rel: "icon",
         type: "image/png",
@@ -123,6 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Saira:ital,wdth,wght@1,125,800;1,125,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
       },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(shopEntity) }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -173,7 +161,8 @@ function RootComponent() {
               "home-sharing",
             ].includes(String(q.queryKey[0])),
         });
-        if (table === "site_media") void router.invalidate();
+        if (table === "site_media" && ["/", "/app"].includes(router.state.location.pathname))
+          void router.invalidate();
       });
     }
     channel.subscribe();

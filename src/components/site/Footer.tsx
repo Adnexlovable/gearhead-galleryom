@@ -132,11 +132,33 @@ export function Footer({ variant = "investor" }: { variant?: "investor" | "app" 
             <p>P.O. Box 1250 · Postal Code 120</p>
           </div>
           <p className="mt-7 max-w-xs text-xs leading-6 text-[#ddd5cc]">
-            GearHead RC Hub is a proposed project of ADNAN TRADING SERVICES LLC (CR 1634293).
-            Interior imagery and development stages are design concepts.
+            Gearhead RC Hub is operated by Adnan Trading Services LLC (CR 1634293). Interior imagery
+            and development stages are design concepts.
           </p>
         </div>
       </div>
+      <p className="relative z-10 mx-auto mt-8 max-w-7xl text-sm leading-7 text-foreground">
+        Gearhead RC Hub · A Brand of ADNEX World (
+        <a
+          href="https://adnex.world"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-primary underline"
+        >
+          adnex.world
+        </a>
+        ) · Operated by Adnan Trading Services LLC · Founder: Adnan Thottathil · Powered by ADNEX
+        Solution (
+        <a
+          href="https://adnexsolution.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-primary underline"
+        >
+          adnexsolution.com
+        </a>
+        ) · Muscat, Sultanate of Oman
+      </p>
       <div className="relative z-10 mx-auto mt-12 flex max-w-7xl flex-wrap items-center justify-between gap-2 border-t border-[#ffa34a]/55 pt-6 text-[11px] font-medium text-[#f5ddc3]">
         <span>© {new Date().getFullYear()} GearHead RC Hub · Adnan Trading Services LLC</span>
         <a

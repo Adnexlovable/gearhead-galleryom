@@ -32,7 +32,9 @@ describe("homepage sharing photo", () => {
       expect(head.meta.find((tag) => "name" in tag && tag.name === "twitter:image")?.content).toBe(
         "https://www.gearheadrc.store/shop.jpg",
       );
-      expect(head.links[0]?.href).toBe(`https://www.gearheadrc.store${path}`);
+      expect(head.links[0]?.href).toBe(
+        path === "/" ? "https://www.gearheadrc.store" : `https://www.gearheadrc.store${path}`,
+      );
     }
   });
   it("includes real shop photos and saved uploads but not concept images or video", () => {

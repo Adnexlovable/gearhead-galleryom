@@ -29,13 +29,16 @@ export function HomeShareGallery({ media }: { media: Record<string, string> }) {
     try {
       const response = await fetch(url);
       if (!response.ok) throw new Error("The shop photo could not be opened.");
-      const file = await prepareSharePhoto(await response.blob());
-      const path = `products/home-share-${crypto.randomUUID()}.jpg`;
-      const bucket = supabase.storage.from("gearhead-product-images");
-      const upload = await bucket.upload(path, file, { contentType: file.type });
-      if (upload.error) throw upload.error;
-      uploadedPath = path;
-      const publicUrl = bucket.getPublicUrl(path).data.publicUrl;
+      let publicUrl = "https://www.gearheadrc.store/og-preview.png";
+      if (id !== "official-preview") {
+        const file = await prepareSharePhoto(await response.blob());
+        const path = `products/home-share-${crypto.randomUUID()}.jpg`;
+        const bucket = supabase.storage.from("gearhead-product-images");
+        const upload = await bucket.upload(path, file, { contentType: file.type });
+        if (upload.error) throw upload.error;
+        uploadedPath = path;
+        publicUrl = bucket.getPublicUrl(path).data.publicUrl;
+      }
       const { error } = await supabase.from("site_media").upsert([
         { slot: "og_image", url: publicUrl, updated_at: new Date().toISOString() },
         { slot: "og_image_source", url, updated_at: new Date().toISOString() },

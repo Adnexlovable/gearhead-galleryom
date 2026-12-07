@@ -1,10 +1,12 @@
-export const HOME_SHARE_DEFAULT_IMAGE = "https://www.gearheadrc.store/shop-social-preview.jpg";
-export const HOME_SHARE_DEFAULT_TITLE = "GearHead RC Hub | Oman's Premier RC Store & Crawler Track";
-export const HOME_SHARE_DEFAULT_DESCRIPTION =
-  "Explore Performance RC Cars, Scale Crawlers, Drift & Micro RC, Spare Parts, Tuning & Repairs, and Oman's Premier Indoor RC Track in Bousher, Muscat.";
+import { BRAND_SHARE_DESCRIPTION, BRAND_SHARE_IMAGE, BRAND_SHARE_TITLE } from "./brand";
+
+export const HOME_SHARE_DEFAULT_IMAGE = BRAND_SHARE_IMAGE;
+export const HOME_SHARE_DEFAULT_TITLE = BRAND_SHARE_TITLE;
+export const HOME_SHARE_DEFAULT_DESCRIPTION = BRAND_SHARE_DESCRIPTION;
 
 export function shopSharePhotos(media: Record<string, string>) {
   const originals = [
+    { id: "official-preview", label: "Official ADNEX sharing banner", url: "/og-preview.png" },
     { id: "shop-track", label: "Crawler bridge track", url: "/images/shop-bridge-track.jpg" },
     { id: "shop-counter", label: "Shop counter", url: "/images/shop-counter.jpg" },
     { id: "shop-service", label: "Service room", url: "/images/shop-service-room.jpg" },
@@ -28,7 +30,7 @@ export function homeShareHead(media: Record<string, string>, path: "/" | "/app")
   const title = media["og_title"]?.trim() || HOME_SHARE_DEFAULT_TITLE;
   const description = media["og_description"]?.trim() || HOME_SHARE_DEFAULT_DESCRIPTION;
   const image = homeShareImage(media);
-  const url = `https://www.gearheadrc.store${path}`;
+  const url = path === "/" ? "https://www.gearheadrc.store" : `https://www.gearheadrc.store${path}`;
   return {
     meta: [
       { title },
@@ -38,6 +40,7 @@ export function homeShareHead(media: Record<string, string>, path: "/" | "/app")
       { property: "og:type", content: "website" },
       { property: "og:url", content: url },
       { property: "og:image", content: image },
+      { property: "og:image:secure_url", content: image },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "GearHead RC Hub shop photo" },

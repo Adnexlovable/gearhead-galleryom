@@ -24,6 +24,7 @@
 - Use a single root Realtime subscription to invalidate shop, product and homepage content queries after saved edits, so separate storefront sessions update without reloading.
 - Account password maintenance runs only through an authenticated server function that checks the database admin role, so no public account-setup endpoint or password is shipped.
 - Keep viewport-fitting poster overrides inside the min-width: 1024px media query; desktop fixes must not alter the established phone/tablet cover.
-- Home sharing uses admin-selected real shop photos prepared uncropped at 1200×630; anonymous server reads supply saved metadata only to the two homepage leaf heads, with a bundled shop-photo fallback.
+- Home sharing uses admin-selected photos prepared uncropped at 1200×630 or the bundled official PNG banner; anonymous server reads supply saved metadata only to the two homepage leaf heads, keeping other page previews and canonicals separate.
+- Keep the shared organization JSON-LD in the root head and branding data in a browser-safe module so footer and social metadata consistently identify the same operator.
 - Sharing-gallery originals use admin-edited gallery_photo_* site_media slots and a separate prepared og_image copy, so removing a gallery original cannot break a public preview.
 - Canonical/og URLs use https://www.gearheadrc.store; Lovable photo paths stay relative (/__l5e/...) and vercel.json proxies them on Vercel, so pages never hard-code a lovable.app host. No catch-all index.html rewrite: the app is server-rendered and has no index.html.

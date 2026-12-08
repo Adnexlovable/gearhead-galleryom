@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useActivePageSection, type PageSection } from "@/hooks/useActivePageSection";
+import { CorporateDialog, EcosystemLinks } from "./CorporateInfo";
 
 const SECTIONS: readonly PageSection[] = [
   { id: "top", label: "Home / Hero" },

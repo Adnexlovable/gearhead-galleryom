@@ -17,7 +17,7 @@ import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
-import { shopEntity } from "@/lib/brand";
+import { ADNEX_AUTHOR, organizationGraph } from "@/lib/brand";
 
 function NotFoundComponent() {
   return (

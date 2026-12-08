@@ -9,6 +9,8 @@ import {
   Phone,
 } from "lucide-react";
 import { DEFAULT_SHOP_DETAILS } from "@/lib/shop-details";
+import { ADNEX_LEGAL } from "@/lib/brand";
+import { CorporateDialog, EcosystemLinks } from "./CorporateInfo";
 
 const quickLinks = [
   { label: "The Vision", href: "/#foundation" },
@@ -55,6 +57,7 @@ export function Footer({ variant = "investor" }: { variant?: "investor" | "app" 
             A new RC experience for Oman. RC vehicles, scale crawlers, technical service, parts and
             off-road hobby culture, planned for the Bousher flagship.
           </p>
+          <CorporateDialog kind="about" className="adnex-about-button" />
         </div>
         <nav aria-label="Footer navigation">
           <h2 className="gh-footer-heading font-display text-sm font-extrabold uppercase tracking-[.12em] text-[#ffb65c]">
@@ -123,52 +126,46 @@ export function Footer({ variant = "investor" }: { variant?: "investor" | "app" 
             WhatsApp GearHead <ArrowUpRight size={17} />
           </a>
           <div className="mt-6 space-y-1.5 text-xs leading-6 text-[#eee1d2]">
-            <p>
-              <strong>Planned RC shop:</strong> Bousher Sand Dunes, Muscat, Oman
-            </p>
-            <p>
-              <strong>Registered company address:</strong> Muscat, Muscat Governorate, Oman
-            </p>
-            <p>P.O. Box 1250 · Postal Code 120</p>
+            <p><strong>Planned RC shop:</strong> Bousher Sand Dunes, Muscat, Oman</p>
+            <p><strong>Registered headquarters:</strong> {ADNEX_LEGAL.headquarters}</p>
+            <p>CR: {ADNEX_LEGAL.cr} · TIN: {ADNEX_LEGAL.tin}</p>
           </div>
           <p className="mt-7 max-w-xs text-xs leading-6 text-[#ddd5cc]">
-            Gearhead RC Hub is operated by Adnan Trading Services LLC (CR 1634293). Interior imagery
-            and development stages are design concepts.
+            Gearhead RC Hub is operated by {ADNEX_LEGAL.legalName}. Interior imagery and development
+            stages are design concepts.
           </p>
         </div>
       </div>
-      <p className="relative z-10 mx-auto mt-8 max-w-7xl text-sm leading-7 text-foreground">
-        Gearhead RC Hub · A Brand of ADNEX World (
-        <a
-          href="https://adnex.world"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold text-primary underline"
-        >
-          adnex.world
-        </a>
-        ) · Operated by Adnan Trading Services LLC · Founder: Adnan Thottathil · Powered by ADNEX
-        Solution (
-        <a
-          href="https://adnexsolution.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold text-primary underline"
-        >
-          adnexsolution.com
-        </a>
-        ) · Muscat, Sultanate of Oman
+
+      <section className="adnex-ecosystem-footer" aria-labelledby="adnex-ecosystem-title">
+        <div className="adnex-ecosystem-heading">
+          <div>
+            <span>ONE VERIFIED ORGANIZATION</span>
+            <h2 id="adnex-ecosystem-title">ADNEX Ecosystem</h2>
+          </div>
+          <p>Explore the official divisions and platforms operated within the ADNEX network.</p>
+        </div>
+        <nav aria-label="ADNEX Ecosystem links"><EcosystemLinks /></nav>
+      </section>
+
+      <p className="adnex-footer-brandline relative z-10 mx-auto mt-8 max-w-7xl text-sm leading-7 text-foreground">
+        Gearhead RC Hub · A Brand of ADNEX World · Part of the ADNEX Solution ecosystem · Operated by{" "}
+        {ADNEX_LEGAL.legalName} · Founder: Adnan Thottathil · Muscat, Sultanate of Oman
       </p>
-      <div className="relative z-10 mx-auto mt-12 flex max-w-7xl flex-wrap items-center justify-between gap-2 border-t border-[#ffa34a]/55 pt-6 text-[11px] font-medium text-[#f5ddc3]">
-        <span>© {new Date().getFullYear()} GearHead RC Hub · Adnan Trading Services LLC</span>
+      <div className="adnex-footer-legal" aria-label="Legal and support links">
+        <CorporateDialog kind="privacy" />
+        <CorporateDialog kind="terms" />
+        <CorporateDialog kind="contact" />
+      </div>
+      <div className="relative z-10 mx-auto mt-6 flex max-w-7xl flex-wrap items-center justify-between gap-3 border-t border-[#ffa34a]/55 pt-6 text-[11px] font-medium text-[#f5ddc3]">
+        <span className="adnex-copyright">{ADNEX_LEGAL.copyright}</span>
         <a
           href={variant === "app" ? "/" : "/app"}
           className="inline-flex items-center gap-2 rounded-full border border-[#ffa34a]/70 px-3 py-1.5 font-bold text-[#ffd098] hover:text-white"
         >
-          <ArrowLeftRight size={14} aria-hidden="true" />{" "}
+          <ArrowLeftRight size={14} aria-hidden="true" />
           {variant === "app" ? "Switch to investor site" : "Switch to GearHead App"}
         </a>
-        <span>Muscat · Sultanate of Oman</span>
       </div>
     </footer>
   );

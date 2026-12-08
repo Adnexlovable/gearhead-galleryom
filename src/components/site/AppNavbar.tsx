@@ -18,6 +18,7 @@ import { SearchOverlay } from "@/components/shop/SearchOverlay";
 import { useCartCount } from "@/lib/cart";
 import { shopCatalogQuery } from "@/lib/shop-queries";
 import { WHATSAPP_NUMBER } from "@/lib/shop";
+import { CorporateDialog, EcosystemLinks } from "./CorporateInfo";
 
 import headerLogo from "@/assets/gearhead-header-logo.png";
 

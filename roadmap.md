@@ -15,6 +15,7 @@
 
 ## To do
 
+- [ ] Unify ADNEX Solution corporate identity, legal/support modals, ecosystem links and organization metadata without changing user-generated documents.
 - [x] Configure official ADNEX-branded WhatsApp/social preview, entity JSON-LD, footer links, and verify robots/sitemap.
 - [x] Finish admin shop-photo sharing gallery, save prepared selections, and verify both homepage social previews.
 - [x] Desktop-only cover fit and blended sides; mobile screenshots verified identical at 390×844

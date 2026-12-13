@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useSiteSections } from "@/lib/site-media";
 import { Save } from "lucide-react";
 import { toast } from "sonner";
+import { logAdminActivity } from "@/lib/admin-activity";
 
 export const HOME_SECTIONS = [
   { id: "catalog", label: "Explore the RC world." },
@@ -34,6 +35,12 @@ export function SectionContentEditor() {
                 toast.error("Could not save section");
                 return;
               }
+              void logAdminActivity({
+                action: "section_edit",
+                entity: "site_section",
+                entityId: s.id,
+                summary: `Updated homepage section ${label.trim().slice(0, 80)}`,
+              });
               await qc.invalidateQueries({ queryKey: ["site-sections"] });
               toast.success("Section saved");
             }}

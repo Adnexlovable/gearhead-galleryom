@@ -127,14 +127,22 @@ export const placeOrder = createServerFn({ method: "POST" })
     }
     const priced = priceOrder(data.lines, rows ?? []);
     if (!priced.items.length) return { ok: false as const };
-    const { error: insertError } = await db
-      .from("orders")
-      .insert({
-        ref: data.ref,
-        items: priced.items,
-        item_count: priced.item_count,
-        total_omr: priced.total_omr,
-      });
+    const orderRow = {
+      ref: data.ref,
+      items: priced.items,
+      item_count: priced.item_count,
+      total_omr: priced.total_omr,
+    };
+    let insertError: { message: string } | null = null;
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const inserted = await supabaseAdmin.from("orders").insert(orderRow);
+      insertError = inserted.error;
+    } catch (error) {
+      console.error("[orders] service role unavailable", error);
+      const fallback = await db.from("orders").insert(orderRow);
+      insertError = fallback.error;
+    }
     if (insertError) {
       console.error("[orders] insert failed", insertError);
       return { ok: false as const };

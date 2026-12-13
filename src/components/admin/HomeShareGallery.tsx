@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { prepareSharePhoto, shopSharePhotos } from "@/lib/home-sharing";
 import { siteMediaQueryKey } from "@/lib/site-media";
+import { logAdminActivity } from "@/lib/admin-activity";
 
 export function HomeShareGallery({ media }: { media: Record<string, string> }) {
   const [busy, setBusy] = useState<string | null>(null);
@@ -73,6 +74,12 @@ export function HomeShareGallery({ media }: { media: Record<string, string> }) {
         await bucket.remove([path]);
         throw error;
       }
+      void logAdminActivity({
+        action: "photo_upload",
+        entity: "site_media",
+        entityId: id,
+        summary: "Uploaded a sharing gallery photo",
+      });
       await refresh();
       toast.success("Shop photo added to gallery");
     } catch (error) {

@@ -4,9 +4,12 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { updateAdminPassword } from "@/lib/admin-account.functions";
+import { logAdminActivity } from "@/lib/admin-activity";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { Button } from "@/components/ui/button";
+import { AdminChrome, type AdminTab } from "@/components/admin/AdminChrome";
+import { ActivityLogPanel, SuperAdminDashboard } from "@/components/admin/SuperAdminDashboard";
 import { ShopDetailsEditor } from "@/components/admin/ShopDetailsEditor";
 import { SearchConsolePanel } from "@/components/admin/SearchConsolePanel";
 import { ShopPhotosAdmin } from "@/components/admin/ShopPhotosAdmin";
@@ -15,23 +18,7 @@ import { SectionContentEditor } from "@/components/admin/SectionContentEditor";
 import { parseShopDetails } from "@/lib/shop-details";
 import { ENQUIRY_STATUSES, ORDER_STATUSES, formatOMR, type OrderItem } from "@/lib/orders";
 import { toast } from "sonner";
-import {
-  ArrowUpRight,
-  RefreshCw,
-  LogOut,
-  Inbox as InboxIcon,
-  CalendarDays,
-  Package,
-  Layers,
-  ListChecks,
-  Clock,
-  CheckCircle2,
-  Search,
-  Image as ImageIcon,
-  ShoppingCart,
-  LayoutDashboard,
-  ShieldCheck,
-} from "lucide-react";
+import { LogOut, Clock, CheckCircle2, ShieldCheck } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   staticData: { sitemap: false },
@@ -49,133 +36,59 @@ export const Route = createFileRoute("/_authenticated/admin")({
       { name: "robots", content: "noindex" },
     ],
   }),
+  beforeLoad: async () => {
+    const { data, error } = await supabase.rpc("is_admin");
+    return { isAdmin: !error && data === true };
+  },
   component: AdminPage,
 });
-
-const TABS = [
-  "Dashboard",
-  "Orders",
-  "Inbox",
-  "Bookings",
-  "Shop catalogue",
-  "Shop photos",
-  "Sections",
-  "Roadmap",
-  "Search",
-  "Security Settings",
-] as const;
-const TAB_ICONS = [
-  LayoutDashboard,
-  ShoppingCart,
-  InboxIcon,
-  CalendarDays,
-  Package,
-  ImageIcon,
-  Layers,
-  ListChecks,
-  Search,
-  ShieldCheck,
-];
-type Tab = (typeof TABS)[number];
 
 function AdminPage() {
   const qc = useQueryClient();
   const navigate = useNavigate();
-  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
-  const [tab, setTab] = useState<Tab>("Dashboard");
+  const { isAdmin } = Route.useRouteContext();
+  const [tab, setTab] = useState<AdminTab>("Dashboard");
   const [refresh, setRefresh] = useState(0);
 
-  useEffect(() => {
-    supabase.rpc("is_admin").then(({ data }) => setIsAdmin(!!data));
-  }, []);
-
-  if (isAdmin === null)
-    return (
-      <Shell>
-        <p className="text-muted-foreground">Checking access…</p>
-      </Shell>
-    );
   if (!isAdmin)
     return (
-      <Shell>
-        <h1 className="font-display text-3xl font-bold text-foreground">Access restricted</h1>
-        <p className="mt-2 text-muted-foreground">This account doesn't have admin access.</p>
-        <Link to="/" className="btn-gold mt-6 inline-block">
-          Back to gallery
-        </Link>
-      </Shell>
+      <main className="gh-admin-shell gh-super-admin flex min-h-screen items-center bg-[#0e0d0c] px-6 text-[#ede7dd]">
+        <div className="mx-auto max-w-md py-24">
+          <h1 className="font-display text-3xl font-bold">Access restricted</h1>
+          <p className="mt-2 text-[#ede7dd]/70">This account doesn't have admin access.</p>
+          <Link to="/" className="btn-gold mt-6 inline-block">
+            Back to gallery
+          </Link>
+        </div>
+      </main>
     );
 
   return (
-    <Shell>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div className="text-xs uppercase text-gold-soft">/ GearHead RC</div>
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <h1 className="font-display text-3xl md:text-5xl font-extrabold text-foreground">
-              Admin Dashboard
-            </h1>
-            <span className="rounded-full border border-gold/30 px-3 py-1 text-[10px] uppercase text-gold-soft">
-              Super admin
-            </span>
+    <AdminChrome
+      tab={tab}
+      onTab={setTab}
+      onRefresh={() => setRefresh((value) => value + 1)}
+      onSignOut={async () => {
+        await qc.cancelQueries();
+        qc.clear();
+        await supabase.auth.signOut();
+        await navigate({ to: "/auth", replace: true });
+      }}
+    >
+      <div key={refresh}>
+        {tab !== "Dashboard" && (
+          <div className="mb-6">
+            <div className="font-mono-tag text-[10px] text-[#ffc47f]">
+              {tab === "Sections"
+                ? "Website control"
+                : tab === "Activity log"
+                  ? "Owner"
+                  : "Boutique management"}
+            </div>
+            <h2 className="mt-2 font-display text-3xl font-bold">{tab}</h2>
           </div>
-        </div>
-        <div className="flex gap-2">
-          <Button
-            variant="outline"
-            size="icon"
-            title="Refresh dashboard"
-            aria-label="Refresh dashboard"
-            onClick={() => setRefresh((r) => r + 1)}
-          >
-            <RefreshCw />
-          </Button>
-          <Button variant="outline" size="icon" asChild>
-            <Link to="/" title="View website" aria-label="View website">
-              <ArrowUpRight />
-            </Link>
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            title="Sign out"
-            aria-label="Sign out"
-            onClick={async () => {
-              await qc.cancelQueries();
-              qc.clear();
-              await supabase.auth.signOut();
-              await navigate({ to: "/auth", replace: true });
-            }}
-          >
-            <LogOut />
-          </Button>
-        </div>
-      </div>
-      <div className="mt-8 flex overflow-x-auto border-y border-border">
-        {TABS.map((t, i) => {
-          const Icon = TAB_ICONS[i];
-          return (
-            <Button
-              variant="ghost"
-              key={t}
-              onClick={() => setTab(t)}
-              aria-pressed={tab === t}
-              className={`h-14 shrink-0 rounded-none border-r border-border px-5 text-xs uppercase ${tab === t ? "bg-surface-2 text-gold" : "text-muted-foreground"}`}
-            >
-              <Icon />
-              {t}
-            </Button>
-          );
-        })}
-      </div>
-      <div key={refresh} className="mt-8">
-        <div className="mb-6">
-          <div className="text-xs uppercase text-muted-foreground">
-            {tab === "Sections" ? "Website control" : "Boutique management"}
-          </div>
-          <h2 className="mt-2 font-display text-3xl font-bold">{tab}</h2>
-        </div>
-        {tab === "Dashboard" && <Overview onSelect={setTab} />}
+        )}
+        {tab === "Dashboard" && <SuperAdminDashboard onSelect={setTab} />}
         {tab === "Orders" && <Orders />}
         {tab === "Security Settings" && <SecuritySettings />}
         {tab === "Inbox" && <Inbox />}
@@ -185,43 +98,9 @@ function AdminPage() {
         {tab === "Sections" && <Sections />}
         {tab === "Roadmap" && <Roadmap />}
         {tab === "Search" && <SearchConsolePanel />}
+        {tab === "Activity log" && <ActivityLogPanel />}
       </div>
-    </Shell>
-  );
-}
-
-function Overview({ onSelect }: { onSelect: (tab: Tab) => void }) {
-  const { rows: products } = useRows<Tables<"products">>("products", "sort", true);
-  const { rows: orders } = useRows<Tables<"orders">>("orders", "created_at", false);
-  const { rows: enquiries } = useRows<Tables<"enquiries">>("enquiries", "created_at", false);
-  return (
-    <div>
-      <div className="grid gap-4 sm:grid-cols-3">
-        {[
-          ["Products", products.length],
-          [
-            "Open orders",
-            orders.filter((r) => !["completed", "cancelled"].includes(r.status)).length,
-          ],
-          ["Unread enquiries", enquiries.filter((r) => !r.read).length],
-        ].map(([label, value]) => (
-          <div key={label} className="vitrine p-5">
-            <p className="text-sm text-muted-foreground">{label}</p>
-            <strong className="mt-3 block text-3xl text-gold">{value}</strong>
-          </div>
-        ))}
-      </div>
-      <div className="mt-6 flex flex-wrap gap-3">
-        <Button onClick={() => onSelect("Shop catalogue")}>
-          <Package />
-          Manage Products
-        </Button>
-        <Button variant="outline" onClick={() => onSelect("Orders")}>
-          <ShoppingCart />
-          View Orders
-        </Button>
-      </div>
-    </div>
+    </AdminChrome>
   );
 }
 
@@ -298,14 +177,6 @@ function SecuritySettings() {
         Sign out
       </Button>
     </div>
-  );
-}
-
-function Shell({ children }: { children: React.ReactNode }) {
-  return (
-    <main className="gh-admin-shell min-h-screen bg-background px-5 py-10 md:px-10 md:py-14">
-      <div className="mx-auto max-w-6xl">{children}</div>
-    </main>
   );
 }
 
@@ -484,7 +355,18 @@ function Sections() {
           <button
             className={btn}
             onClick={async () => {
-              await supabase.from("site_sections").update({ visible: !r.visible }).eq("id", r.id);
+              const visible = !r.visible;
+              const { error } = await supabase
+                .from("site_sections")
+                .update({ visible })
+                .eq("id", r.id);
+              if (error) return toast.error(error.message);
+              void logAdminActivity({
+                action: "section_edit",
+                entity: "site_section",
+                entityId: r.id,
+                summary: `${r.label} is now ${visible ? "live" : "hidden"}`,
+              });
               load();
             }}
           >
@@ -670,8 +552,17 @@ function Orders() {
       (filter === "open" ? !["completed", "cancelled"].includes(r.status) : r.status === filter),
   );
   const update = async (id: string, patch: Partial<Tables<"orders">>, msg?: string) => {
+    const previous = rows.find((row) => row.id === id);
     const { error } = await supabase.from("orders").update(patch).eq("id", id);
     if (error) return toast.error(error.message);
+    if (patch.status && previous && patch.status !== previous.status) {
+      void logAdminActivity({
+        action: "order_status",
+        entity: "order",
+        entityId: id,
+        summary: `Order ${previous.ref} status: ${previous.status} → ${patch.status}`,
+      });
+    }
     if (msg) toast.success(msg);
     load();
   };

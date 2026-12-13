@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import {
   Dialog,

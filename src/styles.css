@@ -7175,3 +7175,20 @@ html {
     top: max(132px, calc(env(safe-area-inset-top) + 124px));
   }
 }
+
+/* Super Admin shell. Scoped so the shop and investor pages keep their own backgrounds. */
+.gh-admin-shell.gh-super-admin {
+  background: #0e0d0c;
+  color: #ede7dd;
+}
+.gh-admin-shell.gh-super-admin::before {
+  display: none !important;
+}
+.gh-admin-tabs {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+.gh-admin-tabs::-webkit-scrollbar {
+  display: none;
+}

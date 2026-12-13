@@ -16,10 +16,10 @@ describe("canonical host", () => {
       description: "RC hobby shop in Muscat, Oman",
       path: "/store",
     });
-    expect(head.links).toEqual([
-      { rel: "canonical", href: "https://www.gearheadrc.store/store" },
-    ]);
-    expect(head.meta.filter((tag) => "property" in tag && tag.property === "og:url")).toHaveLength(1);
+    expect(head.links).toEqual([{ rel: "canonical", href: "https://www.gearheadrc.store/store" }]);
+    expect(head.meta.filter((tag) => "property" in tag && tag.property === "og:url")).toHaveLength(
+      1,
+    );
   });
 
   it("points the duplicate shop home at the homepage and noindexes it", () => {
@@ -56,6 +56,13 @@ describe("canonical host", () => {
       new Response("ok"),
     );
     expect(live.headers.get("X-Robots-Tag")).toBeNull();
+    const admin = withHostRobots(
+      new Request("https://www.gearheadrc.store/admin", {
+        headers: { host: "www.gearheadrc.store" },
+      }),
+      new Response("ok"),
+    );
+    expect(admin.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
   });
 });
 
@@ -90,9 +97,11 @@ describe("product structured data", () => {
     ]);
     const head = productPageHead(product);
     expect(head.links).toHaveLength(1);
-    expect(head.meta.find((tag) => "property" in tag && tag.property === "og:image")).toMatchObject({
-      content: "https://www.gearheadrc.store/images/kraton-8s-monster-1.jpg",
-    });
+    expect(head.meta.find((tag) => "property" in tag && tag.property === "og:image")).toMatchObject(
+      {
+        content: "https://www.gearheadrc.store/images/kraton-8s-monster-1.jpg",
+      },
+    );
     expect(head.meta.find((tag) => "name" in tag && tag.name === "twitter:image")).toBeTruthy();
   });
 
@@ -117,6 +126,8 @@ describe("realtime auth", () => {
   it("does not send a publishable key as a user JWT", () => {
     expect(realtimeAccessToken("sb_publishable_example")).toBeNull();
     expect(realtimeAccessToken(null)).toBeNull();
-    expect(realtimeAccessToken("eyJhbGciOiJIUzI1NiJ9.e30.sig")).toBe("eyJhbGciOiJIUzI1NiJ9.e30.sig");
+    expect(realtimeAccessToken("eyJhbGciOiJIUzI1NiJ9.e30.sig")).toBe(
+      "eyJhbGciOiJIUzI1NiJ9.e30.sig",
+    );
   });
 });

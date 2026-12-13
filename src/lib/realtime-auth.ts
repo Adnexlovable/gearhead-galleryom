@@ -9,7 +9,7 @@ type RealtimeAuthClient = {
     getSession: () => Promise<{ data: { session: { access_token?: string } | null } }>;
   };
   realtime: {
-    accessToken?: () => Promise<string | null>;
+    accessToken?: (() => Promise<string | null>) | null;
     setAuth: (token?: string | null) => Promise<unknown>;
   };
 };

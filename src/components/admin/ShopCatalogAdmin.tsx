@@ -6,6 +6,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useQueryClient } from "@tanstack/react-query";
 import { assetUrl } from "@/lib/shop";
+import { logAdminActivity } from "@/lib/admin-activity";
+import { formatOMR } from "@/lib/orders";
 
 type Product = Tables<"products">;
 type Category = Tables<"shop_categories">;
@@ -53,6 +55,12 @@ async function uploadPhoto(file: File, folder: string) {
     .from("gearhead-product-images")
     .upload(path, file, { contentType: file.type, upsert: false });
   if (error) throw new Error(error.message);
+  void logAdminActivity({
+    action: "photo_upload",
+    entity: "product_photo",
+    summary: "Uploaded a product photo",
+    detail: { folder },
+  });
   return supabase.storage.from("gearhead-product-images").getPublicUrl(path).data.publicUrl;
 }
 
@@ -329,6 +337,12 @@ function Products({
           : error.message,
       );
     setNewName("");
+    void logAdminActivity({
+      action: "product_create",
+      entity: "product",
+      entityId: data.id,
+      summary: `Added product ${name}`,
+    });
     toast.success("Product added (hidden until you make it visible)");
     await reload();
     setOpen(data.id);
@@ -500,6 +514,26 @@ function ProductEditor({
       .eq("id", p.id);
     setBusy(false);
     if (error) return toast.error(error.message);
+    const nextPrice = d.ask_price ? null : Math.round(Number(d.selling_price) * 1000) / 1000;
+    const previousPrice = p.selling_price == null ? null : Number(p.selling_price);
+    const priceChanged =
+      Boolean(p.ask_price) !== Boolean(d.ask_price) || previousPrice !== nextPrice;
+    void logAdminActivity({
+      action: "product_update",
+      entity: "product",
+      entityId: p.id,
+      summary: `Updated ${d.name.trim()}`,
+    });
+    if (priceChanged) {
+      const from = p.ask_price ? "price on request" : formatOMR(previousPrice);
+      const to = d.ask_price ? "price on request" : formatOMR(nextPrice);
+      void logAdminActivity({
+        action: "price_change",
+        entity: "product",
+        entityId: p.id,
+        summary: `Price for ${d.name.trim()}: ${from} → ${to}`,
+      });
+    }
     toast.success("Product saved");
     void reload();
   };
@@ -507,6 +541,12 @@ function ProductEditor({
     if (!confirm(`Delete ${p.name}? This cannot be undone.`)) return;
     const { error } = await supabase.from("products").delete().eq("id", p.id);
     if (error) return toast.error(error.message);
+    void logAdminActivity({
+      action: "product_delete",
+      entity: "product",
+      entityId: p.id,
+      summary: `Deleted product ${p.name}`,
+    });
     toast.success("Product deleted");
     onDeleted();
     void reload();

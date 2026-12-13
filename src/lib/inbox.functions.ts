@@ -66,7 +66,7 @@ export const submitBooking = createServerFn({ method: "POST" })
     const client = await publicClient();
     const id = crypto.randomUUID();
     const notes = data.notes || null;
-    const { error } = await client.from("bookings").insert({
+    const row = {
       id,
       experience: data.experience,
       visit_date: data.visitDate,
@@ -75,7 +75,17 @@ export const submitBooking = createServerFn({ method: "POST" })
       name: data.name,
       contact: data.contact,
       notes,
-    });
+    };
+    let error: { message: string } | null = null;
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const inserted = await supabaseAdmin.from("bookings").insert(row);
+      error = inserted.error;
+    } catch (serviceError) {
+      console.error("[inbox] service role unavailable for bookings", serviceError);
+      const fallback = await client.from("bookings").insert(row);
+      error = fallback.error;
+    }
     if (error) {
       console.error("[inbox] booking insert failed", error);
       return { ok: false as const };
@@ -90,13 +100,23 @@ export const submitEnquiry = createServerFn({ method: "POST" })
     const client = await publicClient();
     const id = crypto.randomUUID();
     const message = data.message || null;
-    const { error } = await client.from("enquiries").insert({
+    const row = {
       id,
       product: data.product,
       name: data.name,
       contact: data.contact,
       message,
-    });
+    };
+    let error: { message: string } | null = null;
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const inserted = await supabaseAdmin.from("enquiries").insert(row);
+      error = inserted.error;
+    } catch (serviceError) {
+      console.error("[inbox] service role unavailable for enquiries", serviceError);
+      const fallback = await client.from("enquiries").insert(row);
+      error = fallback.error;
+    }
     if (error) {
       console.error("[inbox] enquiry insert failed", error);
       return { ok: false as const };

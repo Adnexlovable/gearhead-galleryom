@@ -3,6 +3,7 @@ import { Clock, MapPin, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { parseShopDetails, type ShopDetails } from "@/lib/shop-details";
+import { logAdminActivity } from "@/lib/admin-activity";
 
 const fields: Array<{ key: keyof ShopDetails; label: string; type?: string }> = [
   { key: "address", label: "Shop address" },
@@ -37,6 +38,12 @@ export function ShopDetailsEditor({ value, onSaved }: { value: unknown; onSaved:
             .select("id")
             .single();
           if (error || !data) throw new Error("Unable to save shop details. Please try again.");
+          void logAdminActivity({
+            action: "section_edit",
+            entity: "site_section",
+            entityId: "contact",
+            summary: "Updated shop details",
+          });
           setMessage("Shop details saved.");
           onSaved();
         } catch (error) {

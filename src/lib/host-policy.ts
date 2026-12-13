@@ -40,10 +40,31 @@ export function withHostRobots(request: Request, response: Response): Response {
     hostname === "127.0.0.1" ||
     hostname === "[::1]"
   ) {
-    return response;
+    return withPrivateRouteRobots(request, response);
   }
   const headers = new Headers(response.headers);
   if (!headers.has("X-Robots-Tag")) headers.set("X-Robots-Tag", "noindex, nofollow");
+  return withPrivateRouteRobots(
+    request,
+    new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    }),
+  );
+}
+
+/** Owner pages stay out of search even on the public host. */
+export function withPrivateRouteRobots(request: Request, response: Response): Response {
+  const path = new URL(request.url).pathname;
+  const privateRoute =
+    path === "/admin" ||
+    path.startsWith("/admin/") ||
+    path === "/auth" ||
+    path === "/reset-password";
+  if (!privateRoute) return response;
+  const headers = new Headers(response.headers);
+  headers.set("X-Robots-Tag", "noindex, nofollow");
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,

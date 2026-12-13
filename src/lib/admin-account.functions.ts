@@ -17,5 +17,18 @@ export const updateAdminPassword = createServerFn({ method: "POST" })
       email_confirm: true,
     });
     if (error) throw new Error("Could not update the admin password");
+    try {
+      const { error: logError } = await supabaseAdmin.from("admin_activity").insert({
+        actor_id: context.userId,
+        action: "password_change",
+        entity: "account",
+        entity_id: context.userId,
+        summary: "Admin password changed",
+        detail: {},
+      });
+      if (logError) console.error("[admin-activity] password log failed", logError.message);
+    } catch (logError) {
+      console.error("[admin-activity] password log failed", logError);
+    }
     return { ok: true };
   });

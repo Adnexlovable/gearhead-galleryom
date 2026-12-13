@@ -1,1 +1,6 @@
 project_id = "tsnsmzbbwlhoxjngtkvi"
+
+# Local CLI only. Hosted Supabase ignores this until config is pushed.
+# Dashboard: Authentication → Sign In / Providers → Email → turn off "Allow new users to sign up".
+[auth]
+enable_signup = false

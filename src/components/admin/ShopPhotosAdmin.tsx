@@ -12,6 +12,7 @@ import {
   HOME_SHARE_DEFAULT_DESCRIPTION,
   homeShareImage,
 } from "@/lib/home-sharing";
+import { logAdminActivity } from "@/lib/admin-activity";
 
 const DEFAULT_MOBILE = mobileDefault;
 const DEFAULT_DESKTOP = desktopDefault;
@@ -93,6 +94,12 @@ export function ShopPhotosAdmin() {
       .upsert({ slot, url, updated_at: new Date().toISOString() });
     setBusy(null);
     if (error) return toast.error("Could not save: " + error.message);
+    void logAdminActivity({
+      action: "photo_upload",
+      entity: "site_media",
+      entityId: slot,
+      summary: `Uploaded ${slot.replaceAll("_", " ")}`,
+    });
     toast.success(isVideo ? "Hero video updated" : "Photo updated on the live hero");
     refresh();
   }

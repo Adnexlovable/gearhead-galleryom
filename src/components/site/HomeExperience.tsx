@@ -20,28 +20,26 @@ import { CinematicScene } from "./CinematicScene";
 import { useSiteMedia, useSiteSections } from "@/lib/site-media";
 import { useQuery } from "@tanstack/react-query";
 import { shopCatalogQuery } from "@/lib/shop-queries";
+import { CONCEPT_IMAGE, SHOP_BACKGROUND } from "@/lib/media-paths";
+import { displayPhoto } from "@/lib/display-photo";
+import { OptimizedImage } from "@/components/shop/OptimizedImage";
 
 // Images are visual concepts from the GearHead RC shop-design references.
 // They do not represent photographs of a finished or trading storefront.
 const art = {
-  desert:
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/0530ccd4-2eb8-4d34-98b7-c890ccb70c38.png",
-  showroom:
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/6a7fbbad-e215-4d63-a8c3-550220dcd0c3.jpg",
-  display:
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/143af584-f2db-4030-9dee-dea755f2bcac.jpg",
-  interior:
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/f92c9489-55d1-4c7d-9819-a7294ce8a7cd.jpg",
-  concept:
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/6a42db62-b4c4-4df2-b2e1-d82e50c20cb4.png",
+  desert: CONCEPT_IMAGE.desert,
+  showroom: CONCEPT_IMAGE.showroom,
+  display: CONCEPT_IMAGE.display,
+  interior: CONCEPT_IMAGE.interior,
+  concept: CONCEPT_IMAGE.terrain,
 };
 
 // Owner's real shop interior photos — the background theme behind every section.
 const shopBg = {
-  floor: "/images/shop-bridge-track.jpg",
-  service: "/images/shop-service-room.jpg",
-  counter: "/images/shop-counter.jpg",
-  shelves: "/images/shop-shelves.jpg",
+  floor: SHOP_BACKGROUND.floor,
+  service: SHOP_BACKGROUND.service,
+  counter: SHOP_BACKGROUND.counter,
+  shelves: SHOP_BACKGROUND.shelves,
 };
 
 const motion = {
@@ -255,7 +253,11 @@ export function HomeExperience() {
             {inventory.map(({ icon: Icon, cover, href, eyebrow, title, subtitle, models }) => (
               <article className="gh-category-card gh-metal-frame" key={title}>
                 <a href={href} className="gh-category-cover" aria-label={"Explore " + title}>
-                  <img src={cover} alt={title + " GearHead RC concept cover"} loading="lazy" />
+                  <OptimizedImage
+                    src={cover}
+                    alt={`${title} at Gearhead RC Hub, Muscat`}
+                    sizes="(min-width: 1024px) 320px, 90vw"
+                  />
                   <div className="gh-category-icon">
                     <Icon size={25} strokeWidth={1.65} aria-hidden="true" />
                   </div>
@@ -340,9 +342,8 @@ export function HomeExperience() {
               )}
             </Heading>
             <p className="gh-prose">
-              GearHead RC Hub brings performance RC vehicles, scale crawlers, hands-on experiences,
-              spare parts and workshop expertise together in one proposed flagship destination near
-              Bousher Sand Dunes, Muscat.
+              GearHead RC Hub brings RC cars, scale crawlers, spare parts and workshop expertise
+              together for hobbyists in Bausher, Muscat, Oman.
             </p>
             <div className="gh-stat-row">
               <div>
@@ -371,9 +372,10 @@ export function HomeExperience() {
           </div>
           <div className="gh-feature-photo gh-industrial-border">
             <img
-              src={media.showroom_design || art.showroom}
+              src={displayPhoto(media.showroom_design || art.showroom, 960)}
               loading="lazy"
-              alt="Proposed GearHead Bousher RC flagship showroom concept"
+              decoding="async"
+              alt="Proposed GearHead Bausher RC flagship showroom concept"
             />
             <div className="gh-photo-caption">
               <span>DESIGN CONCEPT</span>
@@ -404,7 +406,12 @@ export function HomeExperience() {
           <div className="gh-experience-grid gh-four-media-grid">
             <figure className="gh-showcase-main gh-industrial-border">
               {media.showroom_track ? (
-                <img src={media.showroom_track} alt="Indoor track" />
+                <img
+                  src={displayPhoto(media.showroom_track, 960)}
+                  alt="Indoor RC track at Gearhead RC Hub, Muscat"
+                  loading="lazy"
+                  decoding="async"
+                />
               ) : (
                 <CinematicScene
                   className="gh-showcase-motion"
@@ -419,7 +426,12 @@ export function HomeExperience() {
             </figure>
             <figure className="gh-industrial-border">
               {media.showroom_retail ? (
-                <img src={media.showroom_retail} alt="Retail display" />
+                <img
+                  src={displayPhoto(media.showroom_retail, 960)}
+                  alt="RC retail display at Gearhead RC Hub, Muscat"
+                  loading="lazy"
+                  decoding="async"
+                />
               ) : (
                 <CinematicScene
                   className="gh-showcase-motion"
@@ -434,7 +446,12 @@ export function HomeExperience() {
             </figure>
             <figure className="gh-industrial-border">
               {media.showroom_terrain ? (
-                <img src={media.showroom_terrain} alt="Indoor terrain" />
+                <img
+                  src={displayPhoto(media.showroom_terrain, 960)}
+                  alt="Indoor crawler terrain at Gearhead RC Hub, Muscat"
+                  loading="lazy"
+                  decoding="async"
+                />
               ) : (
                 <CinematicScene
                   className="gh-showcase-motion"
@@ -449,7 +466,12 @@ export function HomeExperience() {
             </figure>
             <figure className="gh-industrial-border">
               {media.showroom_service ? (
-                <img src={media.showroom_service} alt="RC service" />
+                <img
+                  src={displayPhoto(media.showroom_service, 960)}
+                  alt="RC service bench at Gearhead RC Hub, Muscat"
+                  loading="lazy"
+                  decoding="async"
+                />
               ) : (
                 <CinematicScene
                   className="gh-showcase-motion"

@@ -6,13 +6,17 @@ import { HomeExperience } from "@/components/site/HomeExperience";
 import { Footer } from "@/components/site/Footer";
 import { homeSharingQuery } from "@/lib/home-sharing-query";
 import { homeShareHead } from "@/lib/home-sharing";
+import { heroPreloadLinks } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   loader: async ({ context }) => ({
     sharing: await context.queryClient.fetchQuery(homeSharingQuery),
   }),
-  head: ({ loaderData }) => homeShareHead(loaderData?.sharing ?? {}, "/"),
+  head: ({ loaderData }) => {
+    const share = homeShareHead(loaderData?.sharing ?? {}, "/");
+    return { ...share, links: [...heroPreloadLinks(), ...share.links] };
+  },
   errorComponent: () => <div role="alert">The homepage could not load. Please try again.</div>,
   notFoundComponent: () => <div>Homepage not found.</div>,
   component: Index,

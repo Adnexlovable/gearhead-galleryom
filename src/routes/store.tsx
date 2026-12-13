@@ -9,29 +9,19 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { SectionHead } from "@/components/shop/SectionHead";
 import { shopCatalogQuery } from "@/lib/shop-queries";
 import { useHashScroll } from "@/hooks/useHashScroll";
+import { publicPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/store")({
   staticData: { sitemap: true },
   loader: ({ context }) => context.queryClient.ensureQueryData(shopCatalogQuery),
-  head: () => ({
-    meta: [
-      { title: "RC Collection — Cars, Crawlers, Diecast, Parts | GearHead RC Hub Muscat" },
-      {
-        name: "description",
-        content:
-          "The full GearHead RC Hub collection: performance RC, realistic RC, scale crawlers, drift & micro RC, diecast models, construction RC, batteries, spare parts and tools in Bausher, Muscat.",
-      },
-      { property: "og:title", content: "GearHead RC Hub — Full RC Collection" },
-      {
-        property: "og:description",
-        content: "Every GearHead category in one place. Order on WhatsApp.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.gearheadrc.store/store" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://www.gearheadrc.store/store" }],
-  }),
+  head: () =>
+    publicPageHead({
+      title: "RC Cars, Crawlers & Parts in Muscat | Gearhead RC Hub",
+      description:
+        "RC hobby shop in Bausher, Muscat, Oman. Performance RC, crawlers, diecast, construction models, LiPo batteries, spare parts and tools. Order on WhatsApp.",
+      path: "/store",
+      imageAlt: "Gearhead RC Hub RC collection in Muscat",
+    }),
   component: StorePage,
 });
 
@@ -54,7 +44,7 @@ function StorePage() {
                   The RC <em>collection.</em>
                 </>
               }
-              text={`${data.products.length} items across ${data.categories.length} categories. Tap a category to filter by scale and level.`}
+              text={`${data.products.length} RC items across ${data.categories.length} categories at our hobby shop in Bausher, Muscat, Oman. Tap a category to filter by scale and level.`}
             />
             <nav className="ghx-filters" aria-label="Jump to category">
               {data.categories.map((c) => (

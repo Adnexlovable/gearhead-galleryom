@@ -3,6 +3,7 @@ import { MessageCircle, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { addToCart } from "@/lib/cart";
 import { PRICE_BAND_LABEL, productWhatsAppURL, type ShopProduct } from "@/lib/shop";
+import { OptimizedImage } from "@/components/shop/OptimizedImage";
 
 export function ProductCard({
   product,
@@ -21,7 +22,13 @@ export function ProductCard({
         aria-label={`View ${product.name}`}
       >
         {cover ? (
-          <img src={cover} alt={product.name} loading="lazy" width={600} height={400} />
+          <OptimizedImage
+            src={cover}
+            alt={`${product.name}, RC at Gearhead RC Hub in Muscat`}
+            width={600}
+            height={400}
+            sizes="(min-width: 1024px) 280px, 46vw"
+          />
         ) : (
           <div className="ghx-card-noimg" />
         )}

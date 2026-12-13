@@ -38,7 +38,13 @@ export function HeroShowcase({ variant }: { variant: "investor" | "app" }) {
           {tiles.map((t) => {
             const inner = (
               <>
-                <img src={t.photo} alt="" className="ghs-tile-photo" loading="lazy" />
+                <img
+                  src={t.photo}
+                  alt={`${t.name.toLowerCase()} — ${t.sub.toLowerCase()} at Gearhead RC Hub, Muscat`}
+                  className="ghs-tile-photo"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <strong>{t.name}</strong>
                 <span>{t.sub}</span>
               </>

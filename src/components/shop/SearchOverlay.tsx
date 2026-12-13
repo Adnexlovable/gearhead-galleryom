@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Search, X } from "lucide-react";
 import { shopCatalogQuery } from "@/lib/shop-queries";
+import { OptimizedImage } from "@/components/shop/OptimizedImage";
 
 export function SearchOverlay({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState("");
@@ -89,7 +90,7 @@ export function SearchOverlay({ onClose }: { onClose: () => void }) {
               className="ghx-search-row"
             >
               {p.gallery[0] && (
-                <img src={p.gallery[0]} alt="" width={72} height={48} loading="lazy" />
+                <OptimizedImage src={p.gallery[0]} alt={p.name} width={72} height={48} sizes="72px" />
               )}
               <span className="min-w-0">
                 <strong className="block truncate">{p.name}</strong>

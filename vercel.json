@@ -1,1 +1,16 @@
-{}
+{
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "gearheadrc.store" }],
+      "destination": "https://www.gearheadrc.store/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "gearheadrc.store" }],
+      "destination": "https://www.gearheadrc.store/:path*",
+      "permanent": true
+    }
+  ]
+}

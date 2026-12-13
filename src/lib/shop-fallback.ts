@@ -7,7 +7,7 @@ export const FALLBACK_CATEGORIES: ShopCategory[] = [
     tagline: "Racing & Fun",
     description: "Performance RC cars, buggies and trucks for track and off-road.",
     cover:
-      "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/143af584-f2db-4030-9dee-dea755f2bcac.jpg",
+      "/images/concepts/display.webp",
     comingSoon: false,
   },
   {
@@ -16,7 +16,7 @@ export const FALLBACK_CATEGORIES: ShopCategory[] = [
     tagline: "Scale & Adventure",
     description: "Scale crawlers and rock racers for trails and indoor track.",
     cover:
-      "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/6a42db62-b4c4-4df2-b2e1-d82e50c20cb4.png",
+      "/images/concepts/terrain.webp",
     comingSoon: false,
   },
   {
@@ -25,7 +25,7 @@ export const FALLBACK_CATEGORIES: ShopCategory[] = [
     tagline: "Repair · Upgrade",
     description: "Tyres, gears, servos, body shells and upgrade parts.",
     cover:
-      "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/f92c9489-55d1-4c7d-9819-a7294ce8a7cd.jpg",
+      "/images/concepts/interior.webp",
     comingSoon: false,
   },
   {
@@ -34,7 +34,7 @@ export const FALLBACK_CATEGORIES: ShopCategory[] = [
     tagline: "Power · Charge · Safety",
     description: "LiPo packs, chargers and power accessories.",
     cover:
-      "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/143af584-f2db-4030-9dee-dea755f2bcac.jpg",
+      "/images/concepts/display.webp",
     comingSoon: false,
   },
   {
@@ -43,7 +43,7 @@ export const FALLBACK_CATEGORIES: ShopCategory[] = [
     tagline: "Dig · Load · Tip",
     description: "RC excavators, dump trucks and construction models.",
     cover:
-      "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/6a7fbbad-e215-4d63-a8c3-550220dcd0c3.jpg",
+      "/images/concepts/showroom.webp",
     comingSoon: false,
   },
 ];
@@ -58,7 +58,7 @@ export const FALLBACK_PRODUCTS: ShopProduct[] = [
     description: "High-power 8S brushless monster truck. Premium performance.",
     features: ["8S capable", "Brushless", "Monster truck chassis"],
     gallery: [
-      "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/143af584-f2db-4030-9dee-dea755f2bcac.jpg",
+      "/images/concepts/display.webp",
     ],
     colors: [],
     inStock: true,
@@ -75,7 +75,7 @@ export const FALLBACK_PRODUCTS: ShopProduct[] = [
     description: "1:10 scale brushless racing buggy.",
     features: ["1:10 scale", "Brushless", "Racing setup"],
     gallery: [
-      "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/143af584-f2db-4030-9dee-dea755f2bcac.jpg",
+      "/images/concepts/display.webp",
     ],
     colors: [],
     inStock: true,
@@ -92,7 +92,7 @@ export const FALLBACK_PRODUCTS: ShopProduct[] = [
     description: "6S brushless monster truggy for big power.",
     features: ["6S", "Brushless", "Monster truggy"],
     gallery: [
-      "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/143af584-f2db-4030-9dee-dea755f2bcac.jpg",
+      "/images/concepts/display.webp",
     ],
     colors: [],
     inStock: true,
@@ -109,7 +109,7 @@ export const FALLBACK_PRODUCTS: ShopProduct[] = [
     description: "HSP 94603PRO brushless truggy.",
     features: ["Brushless", "HSP 94603PRO", "1:10"],
     gallery: [
-      "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/143af584-f2db-4030-9dee-dea755f2bcac.jpg",
+      "/images/concepts/display.webp",
     ],
     colors: [],
     inStock: true,
@@ -126,7 +126,7 @@ export const FALLBACK_PRODUCTS: ShopProduct[] = [
     description: "HSP 94602PRO brushless buggy.",
     features: ["Brushless", "HSP 94602PRO"],
     gallery: [
-      "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/143af584-f2db-4030-9dee-dea755f2bcac.jpg",
+      "/images/concepts/display.webp",
     ],
     colors: [],
     inStock: true,
@@ -143,7 +143,7 @@ export const FALLBACK_PRODUCTS: ShopProduct[] = [
     description: "Entry-level brushed electric truggy.",
     features: ["Brushed motor", "HSP 94603"],
     gallery: [
-      "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/143af584-f2db-4030-9dee-dea755f2bcac.jpg",
+      "/images/concepts/display.webp",
     ],
     colors: [],
     inStock: true,
@@ -160,7 +160,7 @@ export const FALLBACK_PRODUCTS: ShopProduct[] = [
     description: "3S-4S LiPo battery for RC cars.",
     features: ["3S-4S", "LiPo"],
     gallery: [
-      "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/143af584-f2db-4030-9dee-dea755f2bcac.jpg",
+      "/images/concepts/display.webp",
     ],
     colors: [],
     inStock: true,
@@ -177,7 +177,7 @@ export const FALLBACK_PRODUCTS: ShopProduct[] = [
     description: "High-voltage 6S-8S LiPo pack.",
     features: ["6S-8S", "High power"],
     gallery: [
-      "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/143af584-f2db-4030-9dee-dea755f2bcac.jpg",
+      "/images/concepts/display.webp",
     ],
     colors: [],
     inStock: true,
@@ -194,7 +194,7 @@ export const FALLBACK_PRODUCTS: ShopProduct[] = [
     description: "1:14 scale RC excavator.",
     features: ["1:14", "Digging arm"],
     gallery: [
-      "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/6a7fbbad-e215-4d63-a8c3-550220dcd0c3.jpg",
+      "/images/concepts/showroom.webp",
     ],
     colors: [],
     inStock: true,

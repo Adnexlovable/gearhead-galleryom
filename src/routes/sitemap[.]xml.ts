@@ -3,6 +3,7 @@ import { getRouterInstance } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import {
+  sitemapLastmod,
   sitemapPathForLocation,
   sitemapStaticPaths,
   sitemapXML,
@@ -26,18 +27,20 @@ async function shopPaths() {
     },
   });
   async function slugs(table: "shop_categories" | "products") {
-    const found: string[] = [];
+    const found: { slug: string; lastmod?: string }[] = [];
     const size = 500;
     for (let offset = 0; ; offset += size) {
       const { data, error } = await db
         .from(table)
-        .select("slug")
+        .select("slug, updated_at")
         .eq("visible", true)
         .not("slug", "is", null)
         .order("slug")
         .range(offset, offset + size - 1);
       if (error) throw new Error("Sitemap catalogue could not be loaded");
-      for (const row of data ?? []) if (row.slug) found.push(row.slug);
+      for (const row of data ?? []) {
+        if (row.slug) found.push({ slug: row.slug, lastmod: sitemapLastmod(row.updated_at) });
+      }
       if ((data?.length ?? 0) < size) return found;
     }
   }
@@ -77,18 +80,18 @@ export const Route = createFileRoute("/sitemap.xml")({
         for (const category of shop.categories) {
           const path = sitemapPathForLocation(
             router,
-            router.buildLocation({ to: "/collection/$category", params: { category } }),
+            router.buildLocation({ to: "/collection/$category", params: { category: category.slug } }),
             "/collection/$category",
           );
-          if (path) entries.push({ path });
+          if (path) entries.push({ path, lastmod: category.lastmod });
         }
-        for (const productId of shop.products) {
+        for (const product of shop.products) {
           const path = sitemapPathForLocation(
             router,
-            router.buildLocation({ to: "/product/$productId", params: { productId } }),
+            router.buildLocation({ to: "/product/$productId", params: { productId: product.slug } }),
             "/product/$productId",
           );
-          if (path) entries.push({ path });
+          if (path) entries.push({ path, lastmod: product.lastmod });
         }
         if (entries.length === 0) {
           return new Response(

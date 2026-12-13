@@ -6,6 +6,7 @@ import { Footer } from "@/components/site/Footer";
 import { SectionHead } from "@/components/shop/SectionHead";
 import { useSiteMedia, siteMediaStyle } from "@/lib/site-media";
 import { WHATSAPP_NUMBER } from "@/lib/shop";
+import { OptimizedImage } from "@/components/shop/OptimizedImage";
 
 /** Simple shop info page (Service, Indoor track) opened from the 5 boxes under the cover. */
 export function InfoPage(props: {
@@ -32,7 +33,12 @@ export function InfoPage(props: {
             <div className="ghx-media-grid">
               {props.photos.map((p, i) => (
                 <figure key={p.src} className={`ghx-media${i === 0 ? " ghx-media-wide" : ""}`}>
-                  <img src={p.src} alt={p.label} loading={i === 0 ? "eager" : "lazy"} />
+                  <OptimizedImage
+                    src={p.src}
+                    alt={`${p.label} at Gearhead RC Hub, Muscat`}
+                    priority={i === 0}
+                    sizes={i === 0 ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 30vw, 100vw"}
+                  />
                   <figcaption>
                     <strong>{p.label}</strong>
                   </figcaption>

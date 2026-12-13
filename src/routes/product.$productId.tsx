@@ -10,36 +10,41 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { shopCatalogQuery, shopProductQuery } from "@/lib/shop-queries";
 import { addToCart } from "@/lib/cart";
 import { PRICE_BAND_LABEL, productWhatsAppURL } from "@/lib/shop";
+import { productPageHead, publicPageHead, type ProductSeo } from "@/lib/seo";
+import { OptimizedImage } from "@/components/shop/OptimizedImage";
 
 export const Route = createFileRoute("/product/$productId")({
   staticData: { sitemap: true },
   loader: async ({ context, params }) => {
-    const [product] = await Promise.all([
+    const [product, catalog] = await Promise.all([
       context.queryClient.ensureQueryData(shopProductQuery(params.productId)),
       context.queryClient.ensureQueryData(shopCatalogQuery),
     ]);
     if (!product) throw notFound();
-    return { name: product.name, description: product.description, scale: product.scale };
+    const category = catalog.categories.find((item) => item.slug === product.category);
+    const seo: ProductSeo = {
+      name: product.name,
+      description: product.description,
+      scale: product.scale,
+      slug: product.slug,
+      images: product.gallery,
+      price: product.price,
+      inStock: product.inStock,
+      categoryName: category?.name ?? product.category,
+      categorySlug: product.category,
+    };
+    return seo;
   },
   head: ({ params, loaderData }) => {
-    const title = loaderData
-      ? `${loaderData.name} (${loaderData.scale}) — GearHead RC Hub`
-      : "Product — GearHead RC Hub";
-    const description = loaderData
-      ? `${loaderData.description} Ask for price and availability at GearHead RC Hub, Muscat.`
-      : "GearHead RC Hub product.";
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "product" },
-        { property: "og:url", content: `https://www.gearheadrc.store/product/${params.productId}` },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-      links: [{ rel: "canonical", href: `https://www.gearheadrc.store/product/${params.productId}` }],
-    };
+    if (!loaderData?.slug) {
+      return publicPageHead({
+        title: "Product not found | Gearhead RC Hub, Muscat",
+        description: "This RC product is not in the Gearhead RC Hub catalogue in Muscat, Oman.",
+        path: `/product/${params.productId}`,
+        noindex: true,
+      });
+    }
+    return productPageHead(loaderData);
   },
   notFoundComponent: () => (
     <div className="gearhead-home ghx-shop min-h-screen">
@@ -96,7 +101,7 @@ function ProductPage() {
       <AppNavbar />
       <main className="ghx-page ghx-wrap">
         <nav className="ghx-crumbs" aria-label="Breadcrumb">
-          <Link to="/app">Home</Link>
+          <Link to="/">Gearhead RC Hub</Link>
           <span>/</span>
           {category && (
             <>
@@ -119,13 +124,14 @@ function ProductPage() {
               }}
             >
               {images.map((src, i) => (
-                <img
+                <OptimizedImage
                   key={src}
                   src={src}
-                  alt={`${p.name} — photo ${i + 1}`}
-                  loading={i === 0 ? "eager" : "lazy"}
+                  alt={`${p.name} — photo ${i + 1}, Gearhead RC Hub Muscat`}
+                  priority={i === 0}
                   width={1200}
                   height={800}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                 />
               ))}
             </div>
@@ -139,7 +145,13 @@ function ProductPage() {
                   aria-label={`Show photo ${i + 1}`}
                   onClick={() => go(i)}
                 >
-                  <img src={src} alt="" loading="lazy" />
+                  <OptimizedImage
+                    src={src}
+                    alt=""
+                    width={96}
+                    height={64}
+                    sizes="72px"
+                  />
                 </button>
               ))}
             </div>
@@ -162,6 +174,9 @@ function ProductPage() {
             </div>
             <p className="ghx-price">
               {p.price ? `OMR ${p.price.toFixed(3)}` : "Price on request"}
+            </p>
+            <p className="ghx-muted">
+              From Gearhead RC Hub, the RC hobby shop in Bausher, Muscat, Oman.
             </p>
             <p className="ghx-desc">{p.description}</p>
             <ul className="ghx-features">

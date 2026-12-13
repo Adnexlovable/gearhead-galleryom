@@ -62,6 +62,13 @@ export interface SitemapEntry {
   lastmod?: string;
 }
 
+/** YYYY-MM-DD from a real timestamp. Anything else is omitted rather than invented. */
+export function sitemapLastmod(value: string | null | undefined): string | undefined {
+  if (!value) return undefined;
+  const day = value.slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : undefined;
+}
+
 function isSafeSitemapPath(pathname: string): boolean {
   if (!pathname.startsWith("/") || pathname.startsWith("//") || /[?#\\]/.test(pathname))
     return false;

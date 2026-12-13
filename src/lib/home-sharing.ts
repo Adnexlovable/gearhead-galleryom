@@ -1,4 +1,5 @@
 import { BRAND_SHARE_DESCRIPTION, BRAND_SHARE_IMAGE, BRAND_SHARE_TITLE } from "./brand";
+import { canonicalUrl } from "./seo";
 
 export const HOME_SHARE_DEFAULT_IMAGE = BRAND_SHARE_IMAGE;
 export const HOME_SHARE_DEFAULT_TITLE = BRAND_SHARE_TITLE;
@@ -27,31 +28,46 @@ export function shopSharePhotos(media: Record<string, string>) {
 }
 
 export function homeShareHead(media: Record<string, string>, path: "/" | "/app") {
-  const title = media["og_title"]?.trim() || HOME_SHARE_DEFAULT_TITLE;
-  const description = media["og_description"]?.trim() || HOME_SHARE_DEFAULT_DESCRIPTION;
+  const title = withLocalTitle(media["og_title"]?.trim() || HOME_SHARE_DEFAULT_TITLE);
+  const description = withLocalDescription(
+    media["og_description"]?.trim() || HOME_SHARE_DEFAULT_DESCRIPTION,
+  );
   const image = homeShareImage(media);
-  const url = path === "/" ? "https://www.gearheadrc.store" : `https://www.gearheadrc.store${path}`;
+  // /app repeats the homepage. One canonical, on the www homepage, and noindex.
+  const url = canonicalUrl("/");
+  const meta = [
+    { title },
+    { name: "description", content: description },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:type", content: "website" },
+    { property: "og:url", content: url },
+    { property: "og:image", content: image },
+    { property: "og:image:secure_url", content: image },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: "Gearhead RC Hub, RC hobby shop in Bausher, Muscat" },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+    { name: "twitter:image", content: image },
+    { name: "twitter:image:alt", content: "Gearhead RC Hub, RC hobby shop in Bausher, Muscat" },
+  ];
+  if (path === "/app") meta.push({ name: "robots", content: "noindex, follow" });
   return {
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: url },
-      { property: "og:image", content: image },
-      { property: "og:image:secure_url", content: image },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "GearHead RC Hub shop photo" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-      { name: "twitter:image", content: image },
-      { name: "twitter:image:alt", content: "GearHead RC Hub shop photo" },
-    ],
+    meta,
     links: [{ rel: "canonical", href: url }],
   };
+}
+
+function withLocalTitle(title: string) {
+  return /muscat/i.test(title) ? title : `${title} | Muscat, Oman`;
+}
+
+function withLocalDescription(description: string) {
+  return /bausher/i.test(description)
+    ? description
+    : `${description} RC hobby shop in Bausher, Muscat, Oman.`;
 }
 
 export function homeShareImage(media: Record<string, string>) {

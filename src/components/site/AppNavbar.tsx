@@ -20,7 +20,7 @@ import { shopCatalogQuery } from "@/lib/shop-queries";
 import { WHATSAPP_NUMBER } from "@/lib/shop";
 import { CorporateDialog, EcosystemLinks } from "./CorporateInfo";
 
-import headerLogo from "@/assets/gearhead-header-logo.png";
+import { BRAND_LOGO } from "@/lib/media-paths";
 
 const NAV = [
   { label: "Home", to: "/app" },
@@ -90,11 +90,12 @@ export function AppNavbar() {
             )}
             <Link to="/app" className="ghx-brand" aria-label="GearHead RC Hub shop home">
               <img
-                src={headerLogo}
+                src={BRAND_LOGO.header}
                 alt="GearHead RC Hub, a brand of ADNEX.WORLD"
                 width={900}
                 height={388}
                 className="ghx-brand-logo"
+                fetchPriority="low"
               />
               <span className="gh-logo-sub">A BRAND OF ADNEX.WORLD</span>
             </Link>

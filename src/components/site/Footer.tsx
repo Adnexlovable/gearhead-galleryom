@@ -1,4 +1,5 @@
-import footerLogo from "@/assets/gearhead-footer-logo.png";
+import { BRAND_LOGO, SHOP_MAPS_URL } from "@/lib/media-paths";
+import { useShopDetails } from "@/lib/shop-details";
 import {
   ArrowLeftRight,
   ArrowUpRight,
@@ -34,6 +35,9 @@ const appLinks = [
 
 export function Footer({ variant = "investor" }: { variant?: "investor" | "app" }) {
   const links = variant === "app" ? appLinks : quickLinks;
+  const details = useShopDetails();
+  const phoneHref = `tel:${details.phone.replace(/[^\d+]/g, "")}`;
+  const whatsappHref = `https://wa.me/${details.whatsapp.replace(/[^\d]/g, "")}`;
   return (
     <footer className="gh-theme-footer relative overflow-hidden border-t-2 border-[#ff9125] px-5 pb-7 pt-12 text-[#fff8ed] md:px-10 md:pb-9 md:pt-16">
       <div className="gh-footer-shell relative z-10 mx-auto grid max-w-7xl gap-9 md:grid-cols-[1.25fr_1fr_1fr] md:gap-12">
@@ -44,18 +48,18 @@ export function Footer({ variant = "investor" }: { variant?: "investor" | "app" 
             className="inline-block"
           >
             <img
-              src={footerLogo}
+              src={BRAND_LOGO.footer}
               width={520}
               height={500}
-              alt="GearHead RC Hub — Jeep Wrangler, gear ring and mountain emblem"
+              alt="Gearhead RC Hub — Jeep Wrangler, gear ring and mountain emblem"
               loading="lazy"
               decoding="async"
               className="gh-footer-logo h-auto w-[200px] object-contain drop-shadow-[0_0_14px_rgba(255,140,30,.35)] sm:w-[230px]"
             />
           </a>
           <p className="mt-4 max-w-xs text-sm leading-7 text-[#fff2e5]">
-            A new RC experience for Oman. RC vehicles, scale crawlers, technical service, parts and
-            off-road hobby culture, planned for the Bousher flagship.
+            RC hobby shop in Bausher, Muscat, Oman. RC cars, scale crawlers, parts, LiPo batteries
+            and an indoor track.
           </p>
           <CorporateDialog kind="about" className="adnex-about-button" />
         </div>
@@ -81,21 +85,29 @@ export function Footer({ variant = "investor" }: { variant?: "investor" | "app" 
           <h2 className="gh-footer-heading font-display text-sm font-extrabold uppercase tracking-[.12em] text-[#ffb65c]">
             Muscat, Oman
           </h2>
-          <p className="mt-5 flex items-start gap-2 text-sm text-[#fff4e8]">
-            <MapPin size={17} className="mt-1 shrink-0 text-[#ffb45f]" />
-            Bousher Sand Dunes, Muscat
-          </p>
+          <address className="mt-5 not-italic">
+            <p className="text-sm font-bold text-white">Gearhead RC Hub</p>
+            <a
+              href={SHOP_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 flex items-start gap-2 text-sm text-[#fff4e8] hover:text-white"
+            >
+              <MapPin size={17} className="mt-1 shrink-0 text-[#ffb45f]" />
+              {details.address}
+            </a>
+            <a
+              href={phoneHref}
+              className="mt-3 flex items-center gap-2 text-sm font-bold text-[#ffe7c5] hover:text-white"
+            >
+              <Phone size={16} className="shrink-0 text-[#ffb45f]" /> {details.phone}
+            </a>
+          </address>
           <a
-            href="tel:+96898675132"
-            className="mt-5 flex items-center gap-2 text-sm font-bold text-[#ffe7c5] hover:text-white"
-          >
-            <Phone size={16} className="shrink-0 text-[#ffb45f]" /> +968 98675132
-          </a>
-          <a
-            href="mailto:Adnant.t636@gmail.com"
+            href={`mailto:${details.email}`}
             className="mt-3 flex items-center gap-2 break-all text-sm font-medium text-[#fff0db] hover:text-white"
           >
-            <Mail size={16} className="shrink-0 text-[#ffb45f]" /> Adnant.t636@gmail.com
+            <Mail size={16} className="shrink-0 text-[#ffb45f]" /> {details.email}
           </a>
           <div className="mt-4 flex gap-3">
             <a
@@ -118,15 +130,15 @@ export function Footer({ variant = "investor" }: { variant?: "investor" | "app" 
             </a>
           </div>
           <a
-            href="https://wa.me/96898675132"
+            href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 inline-flex items-center gap-2 border-b border-[#ff9e39]/70 pb-1 text-sm font-bold text-[#ffd098] hover:text-white"
           >
-            WhatsApp GearHead <ArrowUpRight size={17} />
+            WhatsApp {details.whatsapp} <ArrowUpRight size={17} />
           </a>
           <div className="mt-6 space-y-1.5 text-xs leading-6 text-[#eee1d2]">
-            <p><strong>Planned RC shop:</strong> Bousher Sand Dunes, Muscat, Oman</p>
+            <p><strong>RC hobby shop:</strong> Bausher, Muscat, Oman</p>
             <p><strong>Registered headquarters:</strong> {ADNEX_LEGAL.headquarters}</p>
             <p>CR: {ADNEX_LEGAL.cr} · TIN: {ADNEX_LEGAL.tin}</p>
           </div>

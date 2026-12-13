@@ -17,6 +17,16 @@ describe("homepage sharing photo", () => {
       "https://www.gearheadrc.store/gallery.png",
     );
   });
+  it("names Muscat when a saved title does not", () => {
+    const head = homeShareHead({ og_title: "Gearhead RC Hub", og_description: "RC cars and parts." }, "/");
+    expect(head.meta.find((tag) => "title" in tag && tag.title)?.title).toBe(
+      "Gearhead RC Hub | Muscat, Oman",
+    );
+    const description = head.meta.find((tag) => "name" in tag && tag.name === "description");
+    expect(description && "content" in description && description.content).toContain(
+      "RC hobby shop in Bausher, Muscat, Oman.",
+    );
+  });
   it("falls back when no photo is selected", () => {
     expect(homeShareImage({})).toBe(HOME_SHARE_DEFAULT_IMAGE);
   });
@@ -32,9 +42,11 @@ describe("homepage sharing photo", () => {
       expect(head.meta.find((tag) => "name" in tag && tag.name === "twitter:image")?.content).toBe(
         "https://www.gearheadrc.store/shop.jpg",
       );
-      expect(head.links[0]?.href).toBe(
-        path === "/" ? "https://www.gearheadrc.store" : `https://www.gearheadrc.store${path}`,
-      );
+      expect(head.links[0]?.href).toBe("https://www.gearheadrc.store/");
+      expect(head.meta.filter((tag) => "rel" in tag)).toHaveLength(0);
+      const robots = head.meta.find((tag) => "name" in tag && tag.name === "robots");
+      if (path === "/app") expect(robots && "content" in robots && robots.content).toBe("noindex, follow");
+      else expect(robots).toBeUndefined();
     }
   });
   it("includes real shop photos and saved uploads but not concept images or video", () => {

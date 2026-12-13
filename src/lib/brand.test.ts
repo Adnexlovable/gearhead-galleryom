@@ -17,9 +17,20 @@ describe("official shop identity", () => {
     expect(shopEntity.parentOrganization.url).toBe("https://adnexsolution.com");
     expect(shopEntity.address).toEqual({
       "@type": "PostalAddress",
-      addressLocality: "Muscat",
+      streetAddress: "Budha sand dunes, near Al Maha Petrol Station",
+      addressLocality: "Bausher",
+      addressRegion: "Muscat",
       addressCountry: "OM",
     });
+    expect(shopEntity["@type"]).toEqual(["Store", "LocalBusiness"]);
+    expect(shopEntity.telephone).toBe("+968 9867 5132");
+    expect(shopEntity.areaServed.map((area) => area.name)).toEqual(["Muscat", "Bausher", "Oman"]);
+    expect(shopEntity.geo).toEqual({
+      "@type": "GeoCoordinates",
+      latitude: 23.5505939,
+      longitude: 58.3986862,
+    });
+    expect("openingHours" in shopEntity).toBe(false);
   });
 
   it("publishes the exact legal registration and tax details", () => {
@@ -61,6 +72,6 @@ describe("official shop identity", () => {
     expect(
       head.meta.find((tag) => "property" in tag && tag.property === "og:image:secure_url")?.content,
     ).toBe("https://www.gearheadrc.store/og-preview.png");
-    expect(head.links[0]?.href).toBe("https://www.gearheadrc.store");
+    expect(head.links[0]?.href).toBe("https://www.gearheadrc.store/");
   });
 });

@@ -23,16 +23,14 @@ import { VisionHero } from "@/components/site/VisionHero";
 import { FALLBACK_CATALOG } from "@/lib/shop-fallback";
 import { homeSharingQuery } from "@/lib/home-sharing-query";
 import { homeShareHead } from "@/lib/home-sharing";
+import { CONCEPT_IMAGE } from "@/lib/media-paths";
+import { heroPreloadLinks } from "@/lib/seo";
 
 const art = {
-  showroom:
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/6a7fbbad-e215-4d63-a8c3-550220dcd0c3.jpg",
-  display:
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/143af584-f2db-4030-9dee-dea755f2bcac.jpg",
-  workshop:
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/f92c9489-55d1-4c7d-9819-a7294ce8a7cd.jpg",
-  terrain:
-    "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/6a42db62-b4c4-4df2-b2e1-d82e50c20cb4.png",
+  showroom: CONCEPT_IMAGE.showroom,
+  display: CONCEPT_IMAGE.display,
+  workshop: CONCEPT_IMAGE.interior,
+  terrain: CONCEPT_IMAGE.terrain,
 };
 const defaultMotion = {
   track:
@@ -59,7 +57,7 @@ const milestones = [
 ];
 
 export const Route = createFileRoute("/app")({
-  staticData: { sitemap: true },
+  staticData: { sitemap: false },
   loader: async ({ context }) => {
     const [catalog, sharing] = await Promise.all([
       context.queryClient.ensureQueryData(shopCatalogQuery).catch(() => FALLBACK_CATALOG),
@@ -67,7 +65,10 @@ export const Route = createFileRoute("/app")({
     ]);
     return { catalog, sharing };
   },
-  head: ({ loaderData }) => homeShareHead(loaderData?.sharing ?? {}, "/app"),
+  head: ({ loaderData }) => {
+    const share = homeShareHead(loaderData?.sharing ?? {}, "/app");
+    return { ...share, links: [...heroPreloadLinks(), ...share.links] };
+  },
   errorComponent: () => <div role="alert">The shop could not load. Please try again.</div>,
   notFoundComponent: () => <div>Shop page not found.</div>,
   component: ShopHome,
@@ -105,7 +106,7 @@ function ShopHome() {
                   Explore the <em>RC world.</em>
                 </>
               }
-              text="GearHead RC Hub is a hands-on RC shop at the Bausher sand dunes in Muscat. Browse the showroom, test-drive on the indoor terrain track, and get parts, batteries and service in one place."
+              text="GearHead RC Hub is an RC hobby shop in Bausher, Muscat, Oman. Browse RC cars and crawlers, test-drive on the indoor track, and pick up parts, LiPo batteries and service in one place."
             />
             <div className="ghx-stats">
               <div>

@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { displayPhoto } from "@/lib/display-photo";
 
 export const SITE_MEDIA_SLOTS = [
   { slot: "hero_mobile", label: "Mobile home hero", type: "image" },
@@ -59,6 +60,6 @@ export function useSiteSections() {
 export function siteMediaStyle(media: Record<string, string>): React.CSSProperties {
   const s: Record<string, string> = {};
   for (const k of ["bg1", "bg2", "bg3", "bg4"])
-    if (media[k]) s[`--ghx-${k}`] = `url("${media[k]}")`;
+    if (media[k]) s[`--ghx-${k}`] = `url("${displayPhoto(media[k], 1400)}")`;
   return s as React.CSSProperties;
 }

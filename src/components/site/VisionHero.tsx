@@ -1,65 +1,40 @@
-import { useEffect } from "react";
 import { HeroShowcase } from "./HeroShowcase";
 import { useSiteMedia } from "@/lib/site-media";
-import mobileDefault from "@/assets/home-hero-916-v2.jpg";
-import desktopDefault from "@/assets/home-hero-169-flag.jpg";
-
-const DEFAULT_TITLE = "GearHead RC Hub — A New RC Experience for Oman";
-const DEFAULT_DESCRIPTION =
-  "Explore Performance RC Cars, Scale Crawlers, Drift & Micro RC, Spare Parts, Tuning & Repairs, and Oman's Premier Indoor RC Track in Bousher, Muscat.";
+import { HERO_IMAGE } from "@/lib/media-paths";
+import { displayPhoto } from "@/lib/display-photo";
 
 export function VisionHero({ mode }: { mode?: "investor" | "app" }) {
   const media = useSiteMedia();
-  const title = media.og_title || DEFAULT_TITLE;
-  const description = media.og_description || DEFAULT_DESCRIPTION;
   const videoActive = media.hero_video_active === "true" && Boolean(media.hero_video);
-
-  useEffect(() => {
-    document.title = title;
-    const updateMeta = (selector: string, attribute: string, value: string) => {
-      let tag = document.head.querySelector<HTMLMetaElement>(selector);
-      if (!tag) {
-        tag = document.createElement("meta");
-        const [key, content] = attribute.split("=");
-        tag.setAttribute(key, content.replaceAll('"', ""));
-        document.head.append(tag);
-      }
-      tag.content = value;
-    };
-    updateMeta('meta[property="og:title"]', 'property="og:title"', title);
-    updateMeta('meta[property="og:description"]', 'property="og:description"', description);
-    updateMeta(
-      'meta[property="og:image"]',
-      'property="og:image"',
-      media.og_image || "/og-image.jpg",
-    );
-    updateMeta('meta[name="twitter:title"]', 'name="twitter:title"', title);
-    updateMeta('meta[name="twitter:description"]', 'name="twitter:description"', description);
-    updateMeta(
-      'meta[name="twitter:image"]',
-      'name="twitter:image"',
-      media.og_image || "/og-image.jpg",
-    );
-  }, [title, description, media.og_image]);
+  const mobile = media.hero_mobile ? displayPhoto(media.hero_mobile, 1080) : HERO_IMAGE.mobileWebp;
+  const desktop = media.hero_desktop ? displayPhoto(media.hero_desktop, 1600) : HERO_IMAGE.desktopWebp;
+  const custom = Boolean(media.hero_mobile || media.hero_desktop);
 
   return (
     <section
       id="top"
       className={`ghh-hero ghh-dual-hero ${mode === "app" ? "ghh-shop-hero" : ""}`}
-      aria-label="GearHead RC Hub — A New RC Experience for Oman"
+      aria-label="Gearhead RC Hub, RC hobby shop in Bausher, Muscat, Oman"
     >
-      <img
-        src={media.hero_mobile || mobileDefault}
-        alt=""
-        aria-hidden="true"
-        className="ghh-dual-image ghh-mobile-image"
-      />
-      <img
-        src={media.hero_desktop || desktopDefault}
-        alt=""
-        aria-hidden="true"
-        className="ghh-dual-image ghh-desktop-image"
-      />
+      <picture>
+        {!custom && (
+          <source media="(min-width: 1024px)" srcSet={HERO_IMAGE.desktopAvif} type="image/avif" />
+        )}
+        <source media="(min-width: 1024px)" srcSet={desktop} type={custom ? undefined : "image/webp"} />
+        {!custom && (
+          <source media="(max-width: 1023px)" srcSet={HERO_IMAGE.mobileAvif} type="image/avif" />
+        )}
+        <source media="(max-width: 1023px)" srcSet={mobile} type={custom ? undefined : "image/webp"} />
+        <img
+          src={media.hero_mobile ? displayPhoto(media.hero_mobile, 1080) : HERO_IMAGE.mobileJpg}
+          alt="RC cars and crawlers at Gearhead RC Hub, an RC hobby shop in Bausher, Muscat, Oman"
+          className="ghh-dual-image"
+          width={1080}
+          height={1920}
+          fetchPriority="high"
+          decoding="async"
+        />
+      </picture>
       {videoActive && (
         <video
           className="ghh-dual-video"
@@ -68,6 +43,7 @@ export function VisionHero({ mode }: { mode?: "investor" | "app" }) {
           loop
           muted
           playsInline
+          preload="none"
           aria-hidden="true"
         />
       )}
@@ -80,7 +56,7 @@ export function VisionHero({ mode }: { mode?: "investor" | "app" }) {
         <span className="ghh-dual-brand">
           A brand of <span className="ghh-dual-brand-accent">ADNEX.WORLD</span>
         </span>
-        <span className="ghh-dual-tagline">A NEW RC EXPERIENCE FOR OMAN</span>
+        <span className="ghh-dual-tagline">RC HOBBY SHOP · MUSCAT, OMAN</span>
       </div>
       <div className="ghh-showcase-on">
         <HeroShowcase variant={mode === "app" ? "app" : "investor"} />

@@ -2153,7 +2153,10 @@ html {
   background-image:
     linear-gradient(90deg, rgba(2, 8, 15, 0.76), rgba(4, 10, 17, 0.5) 55%, rgba(2, 8, 15, 0.54)),
     linear-gradient(0deg, rgba(2, 6, 11, 0.69), transparent 35%, rgba(3, 8, 14, 0.48)),
-    url("https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/6a42db62-b4c4-4df2-b2e1-d82e50c20cb4.png");
+    image-set(
+      url("/images/concepts/terrain.avif") type("image/avif"),
+      url("/images/concepts/terrain.webp") type("image/webp")
+    );
   background-size: cover, cover, cover;
   background-position:
     center,
@@ -2218,7 +2221,10 @@ html {
     background-image:
       linear-gradient(90deg, rgba(3, 9, 16, 0.78), rgba(4, 9, 16, 0.53)),
       linear-gradient(0deg, rgba(2, 6, 11, 0.62), transparent 57%, rgba(3, 8, 14, 0.47)),
-      url("https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/6a42db62-b4c4-4df2-b2e1-d82e50c20cb4.png");
+      image-set(
+      url("/images/concepts/terrain.avif") type("image/avif"),
+      url("/images/concepts/terrain.webp") type("image/webp")
+    );
   }
   .gearhead-home .gh-theme-footer .gh-footer-logo {
     width: 152px;
@@ -5196,25 +5202,25 @@ html {
 .ghx-shop .ghx-section:nth-of-type(4n + 1) {
   --ghx-shop-photo: var(
     --ghx-bg1,
-    url("/images/showroom-2.jpg")
+    url("/images/opt/showroom-2.webp")
   );
 }
 .ghx-shop .ghx-section:nth-of-type(4n + 2) {
   --ghx-shop-photo: var(
     --ghx-bg2,
-    url("/images/showroom-4.jpg")
+    url("/images/opt/showroom-4.webp")
   );
 }
 .ghx-shop .ghx-section:nth-of-type(4n + 3) {
   --ghx-shop-photo: var(
     --ghx-bg3,
-    url("/images/showroom-3.jpg")
+    url("/images/opt/showroom-3.webp")
   );
 }
 .ghx-shop .ghx-section:nth-of-type(4n + 4) {
   --ghx-shop-photo: var(
     --ghx-bg4,
-    url("/images/showroom-1.jpg")
+    url("/images/opt/showroom-1.webp")
   );
 }
 .ghx-shop .ghx-page {
@@ -5229,7 +5235,7 @@ html {
   pointer-events: none;
   background:
     linear-gradient(180deg, rgba(27, 21, 18, 0.9), rgba(27, 21, 18, 0.86)),
-    url("/images/showroom-2.jpg") center / cover
+    url("/images/opt/showroom-2.webp") center / cover
       no-repeat;
 }
 @media (min-width: 1024px) {
@@ -5444,7 +5450,7 @@ html {
       rgba(27, 21, 18, 0.84) 40%,
       rgba(20, 14, 10, 0.93)
     ),
-    url("/images/showroom-4.jpg") center / cover
+    url("/images/opt/showroom-4.webp") center / cover
       no-repeat;
 }
 .gh-admin-shell .rounded-xl,
@@ -6371,7 +6377,7 @@ html {
       rgba(14, 9, 5, 0.7) 45%,
       rgba(12, 8, 5, 0.88) 100%
     ),
-    url("/images/shop-floor-wide.jpg") center / cover
+    url("/images/opt/shop-floor-wide.webp") center / cover
       no-repeat;
 }
 .ghs-inner {
@@ -6512,32 +6518,32 @@ html {
 .ghx-shop .ghx-section:nth-of-type(4n + 1) {
   --ghx-shop-photo: var(
     --ghx-bg1,
-    url("/images/shop-floor-wide.jpg")
+    url("/images/opt/shop-floor-wide.webp")
   );
 }
 .ghx-shop .ghx-section:nth-of-type(4n + 2) {
   --ghx-shop-photo: var(
     --ghx-bg2,
-    url("/images/shop-counter.jpg")
+    url("/images/opt/shop-counter.webp")
   );
 }
 .ghx-shop .ghx-section:nth-of-type(4n + 3) {
   --ghx-shop-photo: var(
     --ghx-bg3,
-    url("/images/shop-service-room.jpg")
+    url("/images/opt/shop-service-room.webp")
   );
 }
 .ghx-shop .ghx-section:nth-of-type(4n + 4) {
   --ghx-shop-photo: var(
     --ghx-bg4,
-    url("/images/shop-shelves.jpg")
+    url("/images/opt/shop-shelves.webp")
   );
 }
 .ghx-shop .ghx-page::before,
 .gh-admin-shell::before {
   background:
     linear-gradient(180deg, rgba(12, 8, 5, 0.78), rgba(16, 10, 6, 0.62) 50%, rgba(12, 8, 5, 0.8)),
-    var(--ghx-bg1, url("/images/shop-floor-wide.jpg"))
+    var(--ghx-bg1, url("/images/opt/shop-floor-wide.webp"))
       center / cover no-repeat !important;
 }
 
@@ -6740,7 +6746,7 @@ html {
   margin-top: -1px;
   background:
     linear-gradient(180deg, rgba(20, 10, 4, 0.35), rgba(20, 10, 4, 0.55)),
-    url("/images/shop-bridge-track.jpg") center /
+    url("/images/opt/shop-bridge-track.webp") center /
       cover no-repeat;
 }
 .ghh-showcase-below .ghs-showcase {
@@ -6753,7 +6759,7 @@ html {
 .ghx-shop .ghx-section:nth-of-type(4n + 1) {
   --ghx-shop-photo: var(
     --ghx-bg1,
-    url("/images/shop-bridge-track.jpg")
+    url("/images/opt/shop-bridge-track.webp")
   );
 }
 /* brighter, matching the cover's golden tone, no flat orange */

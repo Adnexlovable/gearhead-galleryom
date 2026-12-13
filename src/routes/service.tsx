@@ -3,24 +3,21 @@ import { InfoPage } from "@/components/shop/InfoPage";
 import serviceRoom from "@/assets/showroom/shop-service-room.jpg.asset.json";
 import counter from "@/assets/showroom/shop-counter.jpg.asset.json";
 import shelves from "@/assets/showroom/shop-shelves.jpg.asset.json";
+import { publicPageHead } from "@/lib/seo";
 
-const title = "RC Service & Repairs — GearHead RC Hub, Muscat";
+const title = "RC Service & Repairs in Muscat, Oman — Gearhead RC Hub";
 const description =
-  "Repairs, tuning and upgrades for your RC car or crawler at GearHead RC Hub, Bausher, Muscat. Ask us on WhatsApp.";
+  "Repairs, tuning and upgrades for RC cars and crawlers at Gearhead RC Hub, the RC hobby shop in Bausher, Muscat, Oman.";
 
 export const Route = createFileRoute("/service")({
   staticData: { sitemap: true },
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://www.gearheadrc.store/service" }],
-  }),
+  head: () =>
+    publicPageHead({
+      title,
+      description,
+      path: "/service",
+      imageAlt: "RC service bench at Gearhead RC Hub, Muscat",
+    }),
   component: () => (
     <InfoPage
       kicker="Service & tuning"

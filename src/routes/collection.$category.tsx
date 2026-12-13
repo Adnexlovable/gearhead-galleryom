@@ -8,6 +8,8 @@ import { Footer } from "@/components/site/Footer";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { shopCatalogQuery } from "@/lib/shop-queries";
 import { PRICE_BAND_LABEL, WHATSAPP_NUMBER, type ShopProduct } from "@/lib/shop";
+import { publicPageHead } from "@/lib/seo";
+import { OptimizedImage } from "@/components/shop/OptimizedImage";
 
 export const Route = createFileRoute("/collection/$category")({
   staticData: { sitemap: true },
@@ -24,18 +26,12 @@ export const Route = createFileRoute("/collection/$category")({
     const description = loaderData
       ? `${loaderData.description} Browse scales and models at GearHead RC Hub, Bausher, Muscat. Order on WhatsApp.`
       : "GearHead RC Hub category.";
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
-        { property: "og:url", content: `https://www.gearheadrc.store/collection/${params.category}` },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-      links: [{ rel: "canonical", href: `https://www.gearheadrc.store/collection/${params.category}` }],
-    };
+    return publicPageHead({
+      title: loaderData ? `${loaderData.name} in Muscat | Gearhead RC Hub, Oman` : title,
+      description,
+      path: `/collection/${params.category}`,
+      imageAlt: loaderData ? `${loaderData.name} at Gearhead RC Hub, Muscat` : title,
+    });
   },
   notFoundComponent: () => (
     <div className="gearhead-home ghx-shop min-h-screen">
@@ -73,7 +69,15 @@ function CollectionPage() {
       <AppNavbar />
       <main className="ghx-page">
         <section className="ghx-cat-hero" data-parallax-section>
-          <img src={category.cover} alt="" className="ghx-cat-hero-img" data-parallax="0.12" />
+          <OptimizedImage
+            src={category.cover}
+            alt={`${category.name} at Gearhead RC Hub, Muscat`}
+            className="ghx-cat-hero-img"
+            pictureClassName="contents"
+            parallax="0.12"
+            priority
+            sizes="100vw"
+          />
           <div className="ghx-cat-hero-shade" aria-hidden="true" />
           <div className="ghx-wrap ghx-cat-hero-inner">
             <Link to="/app" hash="categories" className="ghx-back">
@@ -92,7 +96,12 @@ function CollectionPage() {
           <section className="ghx-wrap ghx-spotlight" aria-label={`${category.name} spotlight`}>
             <div className="ghx-spot-media">
               <Link to="/product/$productId" params={{ productId: hero.slug }}>
-                <img src={hero.gallery[0]} alt={hero.name} />
+                <OptimizedImage
+                  src={hero.gallery[0]}
+                  alt={`${hero.name} at Gearhead RC Hub, Muscat`}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  priority
+                />
               </Link>
               {spotlight.length > 1 && (
                 <>
@@ -144,7 +153,7 @@ function CollectionPage() {
                     params={{ productId: hero.slug }}
                     aria-label={`Photo ${i + 1} of ${hero.name}`}
                   >
-                    <img src={g} alt="" loading="lazy" />
+                    <OptimizedImage src={g} alt="" sizes="72px" />
                   </Link>
                 ))}
               </div>
@@ -235,7 +244,7 @@ function CollectionPage() {
                 params={{ category: c.slug }}
                 className="ghx-rail-item ghx-mini-cat"
               >
-                <img src={c.cover} alt="" loading="lazy" />
+                <OptimizedImage src={c.cover} alt={c.name} sizes="160px" />
                 <span>{c.name}</span>
               </Link>
             ))}

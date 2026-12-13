@@ -17,7 +17,8 @@ import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
-import { ADNEX_AUTHOR, organizationGraph } from "@/lib/brand";
+import { organizationGraph } from "@/lib/brand";
+import { bindPublicRealtimeAuth } from "@/lib/realtime-auth";
 
 function NotFoundComponent() {
   return (
@@ -91,16 +92,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      {
-        rel: "icon",
-        type: "image/png",
-        href: "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/7a9feae0-8f03-4152-b52c-8f109c2253b1.png",
-      },
-      {
-        rel: "apple-touch-icon",
-        sizes: "180x180",
-        href: "https://d2ol7oe51mr4n9.cloudfront.net/user_3KtZITH2XBnLOogmIhMqcChJhCe/7a9feae0-8f03-4152-b52c-8f109c2253b1.png",
-      },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -110,7 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Saira:ital,wdth,wght@1,125,800;1,125,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
       },
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(shopEntity) }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(organizationGraph) }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -148,6 +141,7 @@ function RootComponent() {
   }, []);
   useEffect(() => {
     setupErrorMonitoring();
+    let cancelled = false;
     const channel = supabase.channel(`shop-live-${Math.random().toString(36).slice(2)}`);
     for (const table of ["products", "shop_categories", "site_media", "site_sections"]) {
       channel.on("postgres_changes", { event: "*", schema: "public", table }, () => {
@@ -165,13 +159,18 @@ function RootComponent() {
           void router.invalidate();
       });
     }
-    channel.subscribe();
+    void bindPublicRealtimeAuth(supabase)
+      .catch(() => undefined)
+      .finally(() => {
+        if (!cancelled) channel.subscribe();
+      });
     const { data: sub } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       router.invalidate();
       if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
     });
     return () => {
+      cancelled = true;
       sub.subscription.unsubscribe();
       void supabase.removeChannel(channel);
     };

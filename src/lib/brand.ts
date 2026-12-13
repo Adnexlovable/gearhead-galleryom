@@ -1,7 +1,7 @@
 export const BRAND_SHARE_TITLE =
-  "Gearhead RC Hub — RC Cars, Parts & LiPo Batteries | A Brand of ADNEX World";
+  "Gearhead RC Hub — RC Cars in Muscat, Oman | RC Hobby Shop";
 export const BRAND_SHARE_DESCRIPTION =
-  "Official GCC RC Hobby Storefront by Adnan Trading Services L.L.C. (Adnan Thottathil). A brand of adnex.world & adnexsolution.com, Muscat, Sultanate of Oman.";
+  "RC hobby shop in Bausher, Muscat, Oman. RC cars, scale crawlers, parts and LiPo batteries at Gearhead RC Hub, operated by Adnan Trading Services L.L.C.";
 export const BRAND_SHARE_IMAGE = "https://www.gearheadrc.store/og-preview.png";
 
 export const ADNEX_LEGAL = {
@@ -76,11 +76,18 @@ export const organizationEntity = {
   sameAs: [...ADNEX_ECOSYSTEM_URLS],
 };
 
+// Landmark pin: OpenStreetMap "Al Maha" fuel station on Bausher Street, Muscat
+// (the station named in the public shop address). Hours stay out until the
+// contact record has opening hours.
 export const shopEntity = {
-  "@type": ["Store", "Organization"],
+  "@type": ["Store", "LocalBusiness"],
   "@id": "https://www.gearheadrc.store/#organization",
   name: "Gearhead RC Hub",
-  url: "https://www.gearheadrc.store",
+  url: "https://www.gearheadrc.store/",
+  image: BRAND_SHARE_IMAGE,
+  telephone: ADNEX_LEGAL.officialContact,
+  email: "adnant.t636@gmail.com",
+  currenciesAccepted: "OMR",
   founder: { "@type": "Person", name: "Adnan Thottathil" },
   parentOrganization: {
     "@type": "Organization",
@@ -89,9 +96,28 @@ export const shopEntity = {
     legalName: ADNEX_LEGAL.legalName,
     url: organizationEntity.url,
   },
-  address: { "@type": "PostalAddress", addressLocality: "Muscat", addressCountry: "OM" },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Budha sand dunes, near Al Maha Petrol Station",
+    addressLocality: "Bausher",
+    addressRegion: "Muscat",
+    addressCountry: "OM",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 23.5505939,
+    longitude: 58.3986862,
+  },
+  hasMap: "https://maps.google.com/?q=Al+Maha+Petrol+Station+Bausher+Muscat",
+  areaServed: [
+    { "@type": "City", name: "Muscat" },
+    { "@type": "AdministrativeArea", name: "Bausher" },
+    { "@type": "Country", name: "Oman" },
+  ],
   sameAs: [
     "https://www.gearheadrc.store",
+    "https://www.instagram.com/gearhead_oman",
+    "https://www.facebook.com/share/1JDk6GpKAo/",
     "https://adnex.world",
     "https://adnexsolution.com",
     "https://adnexsolution.online",

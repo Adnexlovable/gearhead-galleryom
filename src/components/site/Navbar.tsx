@@ -23,7 +23,7 @@ const MAIN_PAGES = [
   { label: "Product Catalogue", href: "/store", short: "Products" },
 ] as const;
 
-import headerLogo from "@/assets/gearhead-header-logo.png";
+import { BRAND_LOGO } from "@/lib/media-paths";
 
 export function Navbar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -92,12 +92,13 @@ export function Navbar() {
           aria-label="GearHead RC Hub — Investor Home"
         >
           <img
-            src={headerLogo}
+            src={BRAND_LOGO.header}
             width={900}
             height={388}
             decoding="async"
             alt="GearHead RC Hub, a brand of ADNEX.WORLD"
             className="gh-header-logo"
+            fetchPriority="low"
           />
           <span className="gh-logo-sub">A BRAND OF ADNEX.WORLD</span>
         </Link>

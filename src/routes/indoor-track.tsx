@@ -3,24 +3,21 @@ import { InfoPage } from "@/components/shop/InfoPage";
 import bridgeTrack from "@/assets/showroom/shop-bridge-track.jpg.asset.json";
 import floor from "@/assets/showroom/shop-floor-wide.jpg.asset.json";
 import shelves from "@/assets/showroom/shop-shelves.jpg.asset.json";
+import { publicPageHead } from "@/lib/seo";
 
-const title = "Indoor RC Crawler Track — GearHead RC Hub, Muscat";
+const title = "Indoor RC Track in Muscat, Oman — Gearhead RC Hub";
 const description =
-  "Test-drive RC crawlers on the indoor bridge and rock track at GearHead RC Hub, Bausher, Muscat. Ask us on WhatsApp.";
+  "Test-drive RC crawlers on the indoor track at Gearhead RC Hub, the RC hobby shop in Bausher, Muscat, Oman. Ask us on WhatsApp.";
 
 export const Route = createFileRoute("/indoor-track")({
   staticData: { sitemap: true },
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://www.gearheadrc.store/indoor-track" }],
-  }),
+  head: () =>
+    publicPageHead({
+      title,
+      description,
+      path: "/indoor-track",
+      imageAlt: "Indoor RC crawler track at Gearhead RC Hub, Muscat",
+    }),
   component: () => (
     <InfoPage
       kicker="Indoor track"

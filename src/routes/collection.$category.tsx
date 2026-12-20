@@ -8,7 +8,7 @@ import { Footer } from "@/components/site/Footer";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { shopCatalogQuery } from "@/lib/shop-queries";
 import { PRICE_BAND_LABEL, WHATSAPP_NUMBER, type ShopProduct } from "@/lib/shop";
-import { publicPageHead } from "@/lib/seo";
+import { collectionPageHead, publicPageHead } from "@/lib/seo";
 import { OptimizedImage } from "@/components/shop/OptimizedImage";
 
 export const Route = createFileRoute("/collection/$category")({
@@ -17,20 +17,29 @@ export const Route = createFileRoute("/collection/$category")({
     const data = await context.queryClient.ensureQueryData(shopCatalogQuery);
     const category = data.categories.find((c) => c.slug === params.category);
     if (!category) throw notFound();
-    return { name: category.name, description: category.description, tagline: category.tagline };
+    return {
+      name: category.name,
+      description: category.description,
+      tagline: category.tagline,
+      products: data.products
+        .filter((product) => product.category === category.slug)
+        .map((product) => ({ price: product.price })),
+    };
   },
   head: ({ params, loaderData }) => {
-    const title = loaderData
-      ? `${loaderData.name} — GearHead RC Hub, Muscat`
-      : "Category — GearHead RC Hub";
-    const description = loaderData
-      ? `${loaderData.description} Browse scales and models at GearHead RC Hub, Bausher, Muscat. Order on WhatsApp.`
-      : "GearHead RC Hub category.";
-    return publicPageHead({
-      title: loaderData ? `${loaderData.name} in Muscat | Gearhead RC Hub, Oman` : title,
-      description,
-      path: `/collection/${params.category}`,
-      imageAlt: loaderData ? `${loaderData.name} at Gearhead RC Hub, Muscat` : title,
+    if (!loaderData) {
+      return publicPageHead({
+        title: "Category — GearHead RC Hub",
+        description: "GearHead RC Hub category.",
+        path: `/collection/${params.category}`,
+        noindex: true,
+      });
+    }
+    return collectionPageHead({
+      name: loaderData.name,
+      description: loaderData.description,
+      slug: params.category,
+      products: loaderData.products,
     });
   },
   notFoundComponent: () => (

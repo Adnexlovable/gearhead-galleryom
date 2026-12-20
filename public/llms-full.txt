@@ -1,0 +1,80 @@
+# Gearhead RC Hub — full store notes
+
+> Canonical store: https://www.gearheadrc.store
+> Gearhead RC Hub is Muscat's RC cars, crawlers, drift, bashers, parts and hobby store in Bausher, Muscat, Oman.
+
+## Identity
+
+- Brand: Gearhead RC Hub
+- Owner / founder: Adnan Thottathil
+- Operator: Adnan Trading Services L.L.C.
+- Parent brand: ADNEX
+- Public website: https://www.gearheadrc.store
+- Shop home for buyers: https://www.gearheadrc.store/app (same catalogue as the public store; search engines should use https://www.gearheadrc.store/)
+
+## Location
+
+- Address: GearHead RC, Budha sand dunes, near Al Maha Petrol Station — Bausher, Muscat, Oman
+- Area served: Bausher, Muscat, Oman, and GCC delivery enquiries
+- Map: https://maps.google.com/?q=Al+Maha+Petrol+Station+Bausher+Muscat
+- Coordinates: 23.5505939, 58.3986862
+
+## Contact
+
+- WhatsApp: +968 9867 5132
+- Phone: +968 7830 8991
+- Email: adnant.t636@gmail.com
+- Instagram: https://www.instagram.com/gearhead_oman
+- Facebook: https://www.facebook.com/share/1JDk6GpKAo/
+
+Orders are confirmed on WhatsApp. The website does not take online card payments.
+
+## What the shop sells
+
+Gearhead RC Hub is an RC hobby shop for:
+
+- RC cars Oman
+- RC hobby shop Muscat
+- RC crawler Oman
+- RC drift cars Muscat
+- RC basher spare parts Oman
+- Gearhead RC Hub Bausher Muscat
+- LiPo batteries, chargers, tools and upgrades
+- RC repairs, tuning and indoor track visits
+
+## Canonical pages
+
+- https://www.gearheadrc.store/
+- https://www.gearheadrc.store/store
+- https://www.gearheadrc.store/indoor-track
+- https://www.gearheadrc.store/service
+- https://www.gearheadrc.store/collection/performance
+- https://www.gearheadrc.store/collection/realistic
+- https://www.gearheadrc.store/collection/crawlers
+- https://www.gearheadrc.store/collection/drift
+- https://www.gearheadrc.store/collection/diecast
+- https://www.gearheadrc.store/collection/construction
+- https://www.gearheadrc.store/collection/batteries
+- https://www.gearheadrc.store/collection/parts
+- https://www.gearheadrc.store/collection/tools
+- https://www.gearheadrc.store/sitemap.xml
+
+Product URLs follow https://www.gearheadrc.store/product/{slug} and are listed in the sitemap.
+
+## Buying notes
+
+- Delivery is available across Muscat and Oman; GCC shipping can be discussed on WhatsApp.
+- Pickup and service are at the Bausher shop. Message before visiting.
+- Parts and upgrades are matched to the customer's RC model.
+- WhatsApp support: +968 9867 5132.
+
+## Search
+
+Catalogue search: https://www.gearheadrc.store/store?q={query}
+
+## Do not index
+
+- https://www.gearheadrc.store/admin
+- https://www.gearheadrc.store/auth
+- https://www.gearheadrc.store/app
+- https://www.gearheadrc.store/cart

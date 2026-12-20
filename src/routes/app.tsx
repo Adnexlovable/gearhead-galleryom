@@ -25,6 +25,7 @@ import { homeSharingQuery } from "@/lib/home-sharing-query";
 import { homeShareHead } from "@/lib/home-sharing";
 import { CONCEPT_IMAGE } from "@/lib/media-paths";
 import { heroPreloadLinks } from "@/lib/seo";
+import { BuyerFaq } from "@/components/shop/BuyerFaq";
 
 const art = {
   showroom: CONCEPT_IMAGE.showroom,
@@ -304,6 +305,8 @@ function ShopHome() {
             <p className="ghx-note">Milestones describe planned work, not confirmed dates.</p>
           </div>
         </section>
+
+        <BuyerFaq />
 
         <section id="contact" className="ghx-section">
           <div className="ghx-wrap ghx-contact">

@@ -3,7 +3,7 @@ import { InfoPage } from "@/components/shop/InfoPage";
 import bridgeTrack from "@/assets/showroom/shop-bridge-track.jpg.asset.json";
 import floor from "@/assets/showroom/shop-floor-wide.jpg.asset.json";
 import shelves from "@/assets/showroom/shop-shelves.jpg.asset.json";
-import { publicPageHead } from "@/lib/seo";
+import { infoPageHead } from "@/lib/seo";
 
 const title = "Indoor RC Track in Muscat, Oman — Gearhead RC Hub";
 const description =
@@ -12,11 +12,12 @@ const description =
 export const Route = createFileRoute("/indoor-track")({
   staticData: { sitemap: true },
   head: () =>
-    publicPageHead({
+    infoPageHead({
       title,
       description,
       path: "/indoor-track",
       imageAlt: "Indoor RC crawler track at Gearhead RC Hub, Muscat",
+      crumb: "Indoor RC track",
     }),
   component: () => (
     <InfoPage

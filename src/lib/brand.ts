@@ -1,7 +1,7 @@
 export const BRAND_SHARE_TITLE =
   "Gearhead RC Hub — RC Cars in Muscat, Oman | RC Hobby Shop";
 export const BRAND_SHARE_DESCRIPTION =
-  "RC hobby shop in Bausher, Muscat, Oman. RC cars, scale crawlers, parts and LiPo batteries at Gearhead RC Hub, operated by Adnan Trading Services L.L.C.";
+  "RC hobby shop in Bausher, Muscat, Oman. RC cars, scale crawlers, drift cars, bashers, parts and LiPo batteries at Gearhead RC Hub, operated by Adnan Trading Services L.L.C.";
 export const BRAND_SHARE_IMAGE = "https://www.gearheadrc.store/og-preview.png";
 
 export const ADNEX_LEGAL = {
@@ -21,43 +21,28 @@ export const ADNEX_LEGAL = {
 
 export const ADNEX_AUTHOR = `${ADNEX_LEGAL.legalName} (${ADNEX_LEGAL.brandName})`;
 
-export const ADNEX_ECOSYSTEM = [
-  { name: "ADNEX Solution", detail: "Main Hub", url: "https://adnexsolution.com" },
-  { name: "ADNEX Solution Online", detail: "Online Portal", url: "https://adnexsolution.online" },
-  {
-    name: "ADNEX AI Document Studio",
-    detail: "Documents & AI",
-    url: "https://adnexsolutions.business",
-  },
-  {
-    name: "ADNEX World",
-    detail: "Industrial & Machinery",
-    url: "https://www.adnex.world",
-  },
-  {
-    name: "ADNEX Grocery POS",
-    detail: "Retail & POS",
-    url: "https://adnex.shop",
-    alternateUrl: "https://adnexpos.shop",
-  },
-  { name: "ADNEX Connect", detail: "Business Network", url: "https://adnexconnect.com" },
-  {
-    name: "ADNEX Jewellery Signage",
-    detail: "Signage & Branding",
-    url: "https://adnexjewelrysignage.live",
-  },
-  { name: "Gearhead RC Hub", detail: "RC Cars & Crawlers", url: "https://www.gearheadrc.store" },
-  { name: "FashionMart World", detail: "Fashion & Retail", url: "https://fashionmart.world" },
+/** Official ADNEX properties for JSON-LD sameAs only. Never render this list in the UI. */
+export const ADNEX_ECOSYSTEM_URLS = [
+  "https://www.gearheadrc.store",
+  "https://gearheadrc.world",
+  "https://www.adnex.world",
+  "https://adnexsolutions.business",
+  "https://adnexsolution.com",
+  "https://adnexconnect.com",
+  "https://adnex.shop",
+  "https://adnexjewelrysignage.live",
+  "https://fashionmart.world",
 ] as const;
 
-export const ADNEX_ECOSYSTEM_URLS = ADNEX_ECOSYSTEM.flatMap((entry) =>
-  "alternateUrl" in entry ? [entry.url, entry.alternateUrl] : [entry.url],
-);
+export const SHOP_SOCIAL_URLS = [
+  "https://www.instagram.com/gearhead_oman",
+  "https://www.facebook.com/share/1JDk6GpKAo/",
+] as const;
 
 export const organizationEntity = {
   "@type": "Organization",
   "@id": "https://adnexsolution.com/#organization",
-  name: ADNEX_LEGAL.brandName,
+  name: "ADNEX",
   legalName: ADNEX_LEGAL.legalName,
   url: "https://adnexsolution.com",
   taxID: ADNEX_LEGAL.tin,
@@ -83,16 +68,20 @@ export const shopEntity = {
   "@type": ["Store", "LocalBusiness"],
   "@id": "https://www.gearheadrc.store/#organization",
   name: "Gearhead RC Hub",
+  alternateName: ["GearHead RC Hub", "Gearhead RC", "GearHead RC"],
   url: "https://www.gearheadrc.store/",
   image: BRAND_SHARE_IMAGE,
+  logo: "https://www.gearheadrc.store/favicon.png",
+  description: BRAND_SHARE_DESCRIPTION,
   telephone: ADNEX_LEGAL.officialContact,
   email: "adnant.t636@gmail.com",
   currenciesAccepted: "OMR",
+  priceRange: "OMR",
   founder: { "@type": "Person", name: "Adnan Thottathil" },
   parentOrganization: {
     "@type": "Organization",
     "@id": organizationEntity["@id"],
-    name: ADNEX_LEGAL.brandName,
+    name: "ADNEX",
     legalName: ADNEX_LEGAL.legalName,
     url: organizationEntity.url,
   },
@@ -113,18 +102,38 @@ export const shopEntity = {
     { "@type": "City", name: "Muscat" },
     { "@type": "AdministrativeArea", name: "Bausher" },
     { "@type": "Country", name: "Oman" },
+    { "@type": "Place", name: "GCC" },
   ],
-  sameAs: [
-    "https://www.gearheadrc.store",
-    "https://www.instagram.com/gearhead_oman",
-    "https://www.facebook.com/share/1JDk6GpKAo/",
-    "https://adnex.world",
-    "https://adnexsolution.com",
-    "https://adnexsolution.online",
+  knowsAbout: [
+    "RC cars Oman",
+    "RC hobby shop Muscat",
+    "RC crawler Oman",
+    "RC drift cars Muscat",
+    "RC basher spare parts Oman",
+    "Gearhead RC Hub Bausher Muscat",
   ],
+  sameAs: [...SHOP_SOCIAL_URLS, ...ADNEX_ECOSYSTEM_URLS],
+};
+
+export const websiteEntity = {
+  "@type": "WebSite",
+  "@id": "https://www.gearheadrc.store/#website",
+  url: "https://www.gearheadrc.store/",
+  name: "Gearhead RC Hub",
+  description: BRAND_SHARE_DESCRIPTION,
+  inLanguage: "en",
+  publisher: { "@id": shopEntity["@id"] },
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: "https://www.gearheadrc.store/store?q={search_term_string}",
+    },
+    "query-input": "required name=search_term_string",
+  },
 };
 
 export const organizationGraph = {
   "@context": "https://schema.org",
-  "@graph": [organizationEntity, shopEntity],
+  "@graph": [organizationEntity, shopEntity, websiteEntity],
 };

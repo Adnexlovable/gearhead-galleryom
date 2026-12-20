@@ -366,8 +366,7 @@ export function HomeExperience() {
               </div>
             </div>
             <div className="gh-brand-line">
-              <ShieldCheck size={16} /> Project of Adnan Trading Services LLC{" "}
-              <span>CR 1634293</span>
+              <ShieldCheck size={16} /> Project of Adnan Trading Services L.L.C.
             </div>
           </div>
           <div className="gh-feature-photo gh-industrial-border">

@@ -61,6 +61,7 @@ export function withPrivateRouteRobots(request: Request, response: Response): Re
     path === "/admin" ||
     path.startsWith("/admin/") ||
     path === "/auth" ||
+    path === "/app" ||
     path === "/reset-password";
   if (!privateRoute) return response;
   const headers = new Headers(response.headers);

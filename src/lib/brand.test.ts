@@ -4,7 +4,9 @@ import {
   ADNEX_ECOSYSTEM_URLS,
   ADNEX_LEGAL,
   organizationEntity,
+  organizationGraph,
   shopEntity,
+  websiteEntity,
 } from "./brand";
 import { homeShareHead } from "./home-sharing";
 
@@ -13,7 +15,7 @@ describe("official shop identity", () => {
     expect(shopEntity.name).toBe("Gearhead RC Hub");
     expect(shopEntity.founder.name).toBe("Adnan Thottathil");
     expect(shopEntity.parentOrganization.legalName).toBe("Adnan Trading Services L.L.C.");
-    expect(shopEntity.parentOrganization.name).toBe("ADNEX Solution");
+    expect(shopEntity.parentOrganization.name).toBe("ADNEX");
     expect(shopEntity.parentOrganization.url).toBe("https://adnexsolution.com");
     expect(shopEntity.address).toEqual({
       "@type": "PostalAddress",
@@ -24,7 +26,12 @@ describe("official shop identity", () => {
     });
     expect(shopEntity["@type"]).toEqual(["Store", "LocalBusiness"]);
     expect(shopEntity.telephone).toBe("+968 9867 5132");
-    expect(shopEntity.areaServed.map((area) => area.name)).toEqual(["Muscat", "Bausher", "Oman"]);
+    expect(shopEntity.areaServed.map((area) => area.name)).toEqual([
+      "Muscat",
+      "Bausher",
+      "Oman",
+      "GCC",
+    ]);
     expect(shopEntity.geo).toEqual({
       "@type": "GeoCoordinates",
       latitude: 23.5505939,
@@ -44,20 +51,34 @@ describe("official shop identity", () => {
 
   it("lists every official ecosystem URL and excludes the forbidden domains", () => {
     expect(ADNEX_ECOSYSTEM_URLS).toEqual([
-      "https://adnexsolution.com",
-      "https://adnexsolution.online",
-      "https://adnexsolutions.business",
-      "https://www.adnex.world",
-      "https://adnex.shop",
-      "https://adnexpos.shop",
-      "https://adnexconnect.com",
-      "https://adnexjewelrysignage.live",
       "https://www.gearheadrc.store",
+      "https://gearheadrc.world",
+      "https://www.adnex.world",
+      "https://adnexsolutions.business",
+      "https://adnexsolution.com",
+      "https://adnexconnect.com",
+      "https://adnex.shop",
+      "https://adnexjewelrysignage.live",
       "https://fashionmart.world",
     ]);
-    expect(organizationEntity.sameAs).toEqual(ADNEX_ECOSYSTEM_URLS);
+    expect(organizationEntity.sameAs).toEqual([...ADNEX_ECOSYSTEM_URLS]);
+    expect(shopEntity.sameAs).toEqual(expect.arrayContaining([...ADNEX_ECOSYSTEM_URLS]));
     expect(ADNEX_ECOSYSTEM_URLS).not.toContain("https://teespheres.store");
     expect(ADNEX_ECOSYSTEM_URLS).not.toContain("https://adnexsolutions.com");
+    expect(ADNEX_ECOSYSTEM_URLS).not.toContain("https://adnexsolution.online");
+    expect(ADNEX_ECOSYSTEM_URLS).not.toContain("https://adnexpos.shop");
+  });
+
+  it("exposes a WebSite SearchAction on the canonical store URL", () => {
+    expect(websiteEntity["@type"]).toBe("WebSite");
+    expect(websiteEntity.potentialAction.target.urlTemplate).toBe(
+      "https://www.gearheadrc.store/store?q={search_term_string}",
+    );
+    expect(organizationGraph["@graph"].map((node) => node["@type"])).toEqual([
+      "Organization",
+      ["Store", "LocalBusiness"],
+      "WebSite",
+    ]);
   });
 
   it("uses the exact corporate author and copyright wording", () => {

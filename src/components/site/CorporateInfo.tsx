@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -8,35 +8,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { ADNEX_ECOSYSTEM, ADNEX_LEGAL } from "@/lib/brand";
-
-export function EcosystemLinks({ compact = false }: { compact?: boolean }) {
-  return (
-    <div className={`adnex-ecosystem-grid${compact ? " is-compact" : ""}`}>
-      {ADNEX_ECOSYSTEM.map((entry) => (
-        <div className="adnex-ecosystem-item" key={entry.url}>
-          <a href={entry.url} target="_blank" rel="noopener noreferrer">
-            <span>
-              <strong>{entry.name}</strong>
-              <small>{entry.detail}</small>
-            </span>
-            <ExternalLink size={13} aria-hidden="true" />
-          </a>
-          {"alternateUrl" in entry && (
-            <a
-              className="adnex-ecosystem-alt"
-              href={entry.alternateUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Also visit adnexpos.shop
-            </a>
-          )}
-        </div>
-      ))}
-    </div>
-  );
-}
+import { ADNEX_LEGAL } from "@/lib/brand";
 
 type DialogKind = "about" | "privacy" | "terms" | "contact";
 
@@ -53,19 +25,6 @@ const dialogDescriptions: Record<DialogKind, string> = {
   terms: "The basic terms for using this website and contacting the shop.",
   contact: "Reach the ADNEX Solution business desk directly.",
 };
-
-function LegalDetails() {
-  return (
-    <dl className="adnex-legal-grid">
-      <div><dt>Parent legal entity</dt><dd>{ADNEX_LEGAL.legalName}</dd></div>
-      <div><dt>Commercial Registration</dt><dd>CR No. {ADNEX_LEGAL.cr}</dd></div>
-      <div><dt>Tax Identification Number</dt><dd>{ADNEX_LEGAL.tin}</dd></div>
-      <div><dt>MoCIIP License</dt><dd>{ADNEX_LEGAL.mociipLicense}</dd></div>
-      <div><dt>Import Code</dt><dd>{ADNEX_LEGAL.importCode}</dd></div>
-      <div className="adnex-legal-wide"><dt>Headquarters</dt><dd>{ADNEX_LEGAL.headquarters}</dd></div>
-    </dl>
-  );
-}
 
 function ContactDetails() {
   return (
@@ -85,12 +44,8 @@ function DialogBody({ kind }: { kind: DialogKind }) {
     return (
       <>
         <p>
-          <strong>ADNEX Solution</strong> is the official parent brand, with main portals at{" "}
-          <a href="https://adnexsolution.com" target="_blank" rel="noopener noreferrer">adnexsolution.com</a>{" "}
-          and <a href="https://adnexsolution.online" target="_blank" rel="noopener noreferrer">adnexsolution.online</a>.
-          Gearhead RC Hub is part of the same ADNEX ecosystem.
+          Gearhead RC Hub is operated by <strong>{ADNEX_LEGAL.legalName}</strong> in Muscat, Oman.
         </p>
-        <LegalDetails />
       </>
     );
   }

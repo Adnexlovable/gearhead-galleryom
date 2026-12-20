@@ -1,0 +1,29 @@
+# Gearhead RC Hub
+
+> RC hobby shop in Bausher, Muscat, Oman. Gearhead RC Hub sells RC cars, scale crawlers, drift cars, bashers, spare parts, LiPo batteries and workshop service. Canonical site: https://www.gearheadrc.store
+
+Operated by Adnan Trading Services L.L.C. Founder: Adnan Thottathil.
+Location: Budha sand dunes, near Al Maha Petrol Station, Bausher, Muscat, Oman.
+WhatsApp: +968 9867 5132
+Phone: +968 7830 8991
+Email: adnant.t636@gmail.com
+
+## Shop
+
+- [Home](https://www.gearheadrc.store/): Gearhead RC Hub, RC cars in Muscat, Oman
+- [RC collection](https://www.gearheadrc.store/store): Full catalogue of RC cars, crawlers, drift, bashers, parts and batteries
+- [Indoor RC track](https://www.gearheadrc.store/indoor-track): Test a crawler on the indoor track in Bausher
+- [RC service](https://www.gearheadrc.store/service): Repairs, tuning and upgrades in Muscat
+- [Sitemap](https://www.gearheadrc.store/sitemap.xml): Indexable pages
+
+## Categories
+
+- [Performance RC](https://www.gearheadrc.store/collection/performance): Speed RC cars and bashers
+- [Scale crawlers](https://www.gearheadrc.store/collection/crawlers): RC crawlers for Oman trails and indoor track
+- [Drift and micro RC](https://www.gearheadrc.store/collection/drift): RC drift cars in Muscat
+- [Spare parts and upgrades](https://www.gearheadrc.store/collection/parts): RC basher spare parts and upgrades in Oman
+- [Batteries and charging](https://www.gearheadrc.store/collection/batteries): LiPo batteries and chargers
+
+## Optional
+
+- [Full store notes](https://www.gearheadrc.store/llms-full.txt): Longer catalogue, location and buying notes for AI search

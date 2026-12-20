@@ -52,7 +52,6 @@ export function CorporateFoundation() {
                 <span className="font-display text-lg font-semibold text-foreground md:text-xl">
                   Adnan Trading Services LLC
                 </span>
-                <span className="font-mono-tag ml-3 text-[10px] text-primary">CR: 1634293</span>
               </span>
             </div>
             <p className="mt-7 max-w-xl text-sm leading-7 text-muted-foreground">

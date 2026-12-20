@@ -50,36 +50,36 @@
 .dark {
   --radius: 0.5rem;
 
-  /* Brand palette */
-  --background: oklch(0.16 0.003 70); /* Matte charcoal */
-  --surface: oklch(0.2 0.003 70); /* Raised charcoal */
-  --surface-2: oklch(0.24 0.003 70);
-  --foreground: oklch(0.93 0.015 80); /* #EDE7DC off-white */
+  /* Signature Gearhead palette: warm obsidian, racing amber, cream text. */
+  --background: #0e0d0c;
+  --surface: #171513;
+  --surface-2: #1f1c19;
+  --foreground: #ede7dd;
 
-  --card: oklch(0.21 0.003 70);
-  --card-foreground: oklch(0.93 0.015 80);
-  --popover: oklch(0.2 0.003 70);
-  --popover-foreground: oklch(0.93 0.015 80);
+  --card: #171513;
+  --card-foreground: #ede7dd;
+  --popover: #171513;
+  --popover-foreground: #ede7dd;
 
-  --primary: oklch(0.76 0.16 60); /* Warm amber */
-  --primary-foreground: oklch(0.16 0.003 70);
-  --gold: oklch(0.76 0.16 60);
-  --gold-soft: oklch(0.86 0.11 70);
+  --primary: #f99532;
+  --primary-foreground: #0e0d0c;
+  --gold: #f99532;
+  --gold-soft: #ffc47f;
 
-  --secondary: oklch(0.26 0.003 70);
-  --secondary-foreground: oklch(0.93 0.015 80);
-  --muted: oklch(0.25 0.003 70);
-  --muted-foreground: oklch(0.72 0.01 80); /* silver-ish */
-  --silver: oklch(0.74 0.005 0); /* #B0B0B0 */
+  --secondary: #1f1c19;
+  --secondary-foreground: #ede7dd;
+  --muted: #1f1c19;
+  --muted-foreground: #a39b8f;
+  --silver: #a39b8f;
 
-  --accent: oklch(0.76 0.16 60);
-  --accent-foreground: oklch(0.16 0.003 70);
+  --accent: #f99532;
+  --accent-foreground: #0e0d0c;
   --destructive: oklch(0.62 0.22 25);
   --destructive-foreground: oklch(0.98 0 0);
 
   --border: oklch(1 0 0 / 8%);
   --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.76 0.16 60 / 60%);
+  --ring: rgb(249 149 50 / 60%);
 
   --chart-1: oklch(0.76 0.16 60);
   --chart-2: oklch(0.6 0.12 158);
@@ -7191,4 +7191,229 @@ html {
 }
 .gh-admin-tabs::-webkit-scrollbar {
   display: none;
+}
+
+/* Keep owner sign-in on the same warm obsidian palette as the Super Admin shell. */
+:root,
+.dark {
+  --background: #0e0d0c;
+  --surface: #171513;
+  --surface-2: #1f1c19;
+  --foreground: #ede7dd;
+  --card: #171513;
+  --card-foreground: #ede7dd;
+  --popover: #171513;
+  --popover-foreground: #ede7dd;
+  --primary: #f99532;
+  --primary-foreground: #0e0d0c;
+  --gold: #f99532;
+  --gold-soft: #ffc47f;
+  --muted: #1f1c19;
+  --muted-foreground: #cfc6ba;
+  --accent: #f99532;
+  --accent-foreground: #0e0d0c;
+}
+
+/* Signature storefront theme. Scoped to .ghx-shop so investor pages keep their own look. */
+.ghx-shop {
+  --ghx-bg: #0e0d0c;
+  --ghx-bg-2: #171513;
+  --ghx-surface: #171513;
+  --ghx-surface-2: #1f1c19;
+  --ghx-border: #2a2622;
+  --ghx-border-strong: #3a342e;
+  --ghx-text: #ede7dd;
+  --ghx-muted: #a39b8f;
+  --ghx-accent: #f99532;
+  --ghx-accent-2: #ffc47f;
+  --ghx-accent-ink: #0e0d0c;
+  --ghx-ok: #9dcea8;
+  color: var(--ghx-text);
+  background:
+    radial-gradient(1100px 560px at 88% -8%, rgba(249, 149, 50, 0.1), transparent 58%),
+    linear-gradient(180deg, #171513, #0e0d0c 42%, #171513);
+  font-family: var(--font-sans);
+}
+.ghx-shop h1,
+.ghx-shop h2,
+.ghx-shop h3,
+.ghx-shop .ghx-brand-name,
+.ghx-shop .ghx-collection-title,
+.ghx-shop .ghx-card-title,
+.ghx-shop .ghx-section-head h1,
+.ghx-shop .ghx-section-head h2 {
+  font-family: var(--font-display);
+}
+.ghx-shop .ghx-kicker,
+.ghx-shop .ghx-chip,
+.ghx-shop .ghx-pill,
+.ghx-shop .ghx-price,
+.ghx-shop .ghx-card-kicker,
+.ghx-shop .ghx-card-meta,
+.ghx-shop .ghx-badge,
+.ghx-shop .ghx-label {
+  font-family: var(--font-mono);
+}
+.ghx-shop .ghx-header,
+.ghx-shop .ghx-bottomnav,
+.ghx-shop .ghx-header:not(.is-clear) {
+  background: rgba(14, 13, 12, 0.92);
+  border-color: rgba(249, 149, 50, 0.16);
+}
+.ghx-shop .ghx-header.is-clear {
+  background: linear-gradient(180deg, rgba(14, 13, 12, 0.72), rgba(14, 13, 12, 0));
+}
+.ghx-shop .ghx-hero-shade {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 13, 12, 0.28) 0%,
+    rgba(14, 13, 12, 0) 18%,
+    rgba(14, 13, 12, 0) 52%,
+    rgba(14, 13, 12, 0.72) 78%,
+    #0e0d0c 100%
+  ) !important;
+}
+.ghx-shop .ghx-cat-hero-shade {
+  background:
+    linear-gradient(90deg, rgba(14, 13, 12, 0.92), rgba(14, 13, 12, 0.5) 60%, rgba(14, 13, 12, 0.22)),
+    linear-gradient(180deg, transparent 50%, #0e0d0c);
+}
+.ghx-shop .ghx-tile,
+.ghx-shop .ghx-btn-outline,
+.ghx-shop .ghx-chip,
+.ghx-shop .ghx-spot-arrow,
+.ghx-shop .ghx-stats div,
+.ghx-shop .ghx-offer,
+.ghx-shop .ghx-cat-card,
+.ghx-shop .ghx-card,
+.ghx-shop .ghx-finder-form,
+.ghx-shop .ghx-roadmap li,
+.ghx-shop .ghx-contact-item,
+.ghx-shop .ghx-spotlight,
+.ghx-shop .ghx-coming,
+.ghx-shop .ghx-cart-line,
+.ghx-shop .ghx-qty,
+.ghx-shop .ghx-drawer,
+.ghx-shop .ghx-pill,
+.ghx-shop .ghx-faq-item {
+  background: #171513;
+  border-color: #2a2622;
+  color: var(--ghx-text);
+  box-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.85);
+}
+.ghx-shop .ghx-btn-primary {
+  background: linear-gradient(180deg, #ffc47f, #f99532);
+  color: #0e0d0c;
+  box-shadow: 0 10px 24px rgba(249, 149, 50, 0.22);
+}
+.ghx-shop .ghx-btn-outline:hover,
+.ghx-shop .ghx-link,
+.ghx-shop .ghx-price,
+.ghx-shop .ghx-section-head em,
+.ghx-shop .ghx-kicker {
+  color: #ffc47f;
+}
+.ghx-shop .ghx-muted,
+.ghx-shop .ghx-note,
+.ghx-shop .ghx-desc,
+.ghx-shop .ghx-card-meta,
+.ghx-shop .ghx-stats span,
+.ghx-shop .ghx-offer span,
+.ghx-shop .ghx-section-head p {
+  color: #d2c9bc;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+.ghx-shop .ghh-dual-hero {
+  position: relative;
+  z-index: 2;
+}
+.ghx-shop .ghx-page {
+  position: relative;
+  z-index: 1;
+}
+.ghx-shop .ghx-section-head + .ghx-filters,
+.ghx-shop .ghx-filters {
+  margin-top: 1.15rem;
+}
+.ghx-search-row span {
+  min-width: 0;
+  flex: 1;
+}
+.ghx-search-row strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ghx-shop .ghx-feature-card::after,
+.ghx-shop .ghx-media figcaption,
+.ghx-shop .ghx-mini-cat span {
+  background: linear-gradient(180deg, transparent, rgba(14, 13, 12, 0.92));
+}
+.ghx-shop .ghx-section-alt {
+  background: linear-gradient(180deg, rgba(249, 149, 50, 0.04), transparent 42%), #0e0d0c;
+}
+.ghx-search-panel {
+  background: #171513;
+  border-color: #3a342e;
+  color: #ede7dd;
+}
+.ghx-overlay {
+  background: rgba(14, 13, 12, 0.84);
+}
+.ghx-shop .gh-theme-footer {
+  background-color: #0e0d0c;
+  background-image:
+    linear-gradient(180deg, rgba(14, 13, 12, 0.82), rgba(14, 13, 12, 0.94)),
+    image-set(
+      url("/images/concepts/terrain.avif") type("image/avif"),
+      url("/images/concepts/terrain.webp") type("image/webp")
+    );
+  box-shadow: none;
+  color: #ede7dd;
+}
+.ghx-shop .ghx-faq {
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+.ghx-shop .ghx-faq-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+.ghx-shop .ghx-faq-item {
+  border: 1px solid #2a2622;
+  border-radius: 0.9rem;
+  padding: 0.15rem 1rem 0.15rem;
+}
+.ghx-shop .ghx-faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #ede7dd;
+}
+.ghx-shop .ghx-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.ghx-shop .ghx-faq-item p {
+  margin: 0 0 1rem;
+  color: #d2c9bc;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+.ghx-shop .ghx-price {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+@media (max-width: 767px) {
+  .ghx-shop .ghx-wrap {
+    width: min(100% - 1.25rem, 80rem);
+  }
+  .ghx-shop .ghx-hero-ctas .ghx-btn,
+  .ghx-shop .ghx-card-actions .ghx-btn {
+    min-height: 44px;
+  }
 }

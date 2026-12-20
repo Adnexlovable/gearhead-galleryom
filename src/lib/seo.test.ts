@@ -3,7 +3,16 @@ import { shopEntity } from "./brand";
 import { DEFAULT_SHOP_DETAILS } from "./shop-details";
 import { apexRedirect, requestHostname, withHostRobots } from "./host-policy";
 import { realtimeAccessToken } from "./realtime-auth";
-import { canonicalUrl, productPageHead, productStructuredData, publicPageHead } from "./seo";
+import { faqStructuredData } from "./faq";
+import {
+  aggregateOffer,
+  canonicalUrl,
+  collectionPageHead,
+  productPageHead,
+  productStructuredData,
+  publicPageHead,
+  storePageHead,
+} from "./seo";
 
 describe("canonical host", () => {
   it("uses one self-referencing www URL", () => {
@@ -63,6 +72,13 @@ describe("canonical host", () => {
       new Response("ok"),
     );
     expect(admin.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
+    const app = withHostRobots(
+      new Request("https://www.gearheadrc.store/app", {
+        headers: { host: "www.gearheadrc.store" },
+      }),
+      new Response("ok"),
+    );
+    expect(app.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
   });
 });
 
@@ -109,6 +125,49 @@ describe("product structured data", () => {
     const data = productStructuredData({ ...product, price: null });
     const node = data["@graph"].find((item) => item["@type"] === "Product") as { offers?: unknown };
     expect(node.offers).toBeUndefined();
+  });
+});
+
+describe("store and collection structured data", () => {
+  it("adds AggregateOffer, breadcrumbs and FAQPage on the catalogue", () => {
+    const head = storePageHead({
+      title: "RC Cars, Crawlers & Parts in Muscat | Gearhead RC Hub",
+      description: "RC hobby shop in Bausher, Muscat, Oman.",
+      products: [{ price: 12.5 }, { price: 40 }, { price: null }],
+    });
+    const graph = JSON.parse(head.scripts[0]!.children)["@graph"] as Array<Record<string, unknown>>;
+    expect(graph.map((node) => node["@type"])).toEqual([
+      "BreadcrumbList",
+      "CollectionPage",
+      "FAQPage",
+    ]);
+    expect(graph[1]?.offers).toMatchObject({
+      "@type": "AggregateOffer",
+      priceCurrency: "OMR",
+      lowPrice: "12.500",
+      highPrice: "40.000",
+      offerCount: 2,
+    });
+    expect(faqStructuredData("/store").mainEntity).toHaveLength(6);
+    expect(aggregateOffer([{ price: null }])).toBeUndefined();
+  });
+
+  it("adds a collection breadcrumb trail and offer range", () => {
+    const head = collectionPageHead({
+      name: "Scale Crawlers",
+      description: "Scale crawlers for trails and indoor track.",
+      slug: "crawlers",
+      products: [{ price: 25 }],
+    });
+    expect(head.links[0]?.href).toBe("https://www.gearheadrc.store/collection/crawlers");
+    const graph = JSON.parse(head.scripts[0]!.children)["@graph"] as Array<{
+      itemListElement?: { item: string }[];
+    }>;
+    expect(graph[0]?.itemListElement?.map((item) => item.item)).toEqual([
+      "https://www.gearheadrc.store/",
+      "https://www.gearheadrc.store/store",
+      "https://www.gearheadrc.store/collection/crawlers",
+    ]);
   });
 });
 

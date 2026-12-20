@@ -3,7 +3,7 @@ import { InfoPage } from "@/components/shop/InfoPage";
 import serviceRoom from "@/assets/showroom/shop-service-room.jpg.asset.json";
 import counter from "@/assets/showroom/shop-counter.jpg.asset.json";
 import shelves from "@/assets/showroom/shop-shelves.jpg.asset.json";
-import { publicPageHead } from "@/lib/seo";
+import { infoPageHead } from "@/lib/seo";
 
 const title = "RC Service & Repairs in Muscat, Oman — Gearhead RC Hub";
 const description =
@@ -12,11 +12,12 @@ const description =
 export const Route = createFileRoute("/service")({
   staticData: { sitemap: true },
   head: () =>
-    publicPageHead({
+    infoPageHead({
       title,
       description,
       path: "/service",
       imageAlt: "RC service bench at Gearhead RC Hub, Muscat",
+      crumb: "RC service",
     }),
   component: () => (
     <InfoPage

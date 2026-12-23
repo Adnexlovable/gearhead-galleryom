@@ -14,40 +14,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      admin_activity: {
-        Row: {
-          action: string
-          actor_id: string | null
-          created_at: string
-          detail: Json
-          entity: string
-          entity_id: string | null
-          id: string
-          summary: string
-        }
-        ComputedFields: never
-        Insert: {
-          action: string
-          actor_id?: string | null
-          created_at?: string
-          detail?: Json
-          entity: string
-          entity_id?: string | null
-          id?: string
-          summary: string
-        }
-        Update: {
-          action?: string
-          actor_id?: string | null
-          created_at?: string
-          detail?: Json
-          entity?: string
-          entity_id?: string | null
-          id?: string
-          summary?: string
-        }
-        Relationships: []
-      }
       bookings: {
         Row: {
           contact: string
